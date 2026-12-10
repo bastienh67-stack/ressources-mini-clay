@@ -1,0 +1,1877 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>50 agents Claude pour ton cabinet de recrutement · Bastien Hüe</title>
+<meta name="description" content="La liste complète des 50 agents Claude qui préparent tes appels, résument tes rendez-vous clients, relancent tes prospects, analysent ta prospection et organisent ta semaine, avec le prompt de chacun.">
+<link rel="canonical" href="https://ressources.mini-clay.fr/50-agents-claude/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="50 agents Claude pour ton cabinet de recrutement · Bastien Hüe">
+<meta property="og:description" content="La liste complète des 50 agents Claude qui préparent tes appels, résument tes rendez-vous clients, relancent tes prospects, analysent ta prospection et organisent ta semaine, avec le prompt de chacun.">
+<meta property="og:url" content="https://ressources.mini-clay.fr/50-agents-claude/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap">
+<style>
+/* Une colonne de lecture (780 px) : bandeau titre bleu nuit, sommaire, puis les quinze parties. Charte du visuel publié. */
+:root {
+  --bg: #fbfaf6; --surface: #ffffff; --soft: #f4eedf; --ink: #0b1422; --muted: #4a586b; --line: #e6dfcf;
+  --accent: #e9a83f; --accent-ink: #9a5c06; --band: #0b1422; --on-band: #f3eee1; --band-muted: #9fb0c6;
+  --trou: #fde7b8; --check: #0b1422;
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0a111d; --surface: #101b2b; --soft: #14223a; --ink: #ede7da; --muted: #a3b2c6; --line: #22324a;
+  --accent: #e9a83f; --accent-ink: #f0b75a; --band: #15243b; --on-band: #f3eee1; --band-muted: #a3b2c6;
+  --trou: #5b4314; --check: #ede7da; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0a111d; --surface: #101b2b; --soft: #14223a; --ink: #ede7da; --muted: #a3b2c6; --line: #22324a;
+  --accent: #e9a83f; --accent-ink: #f0b75a; --band: #15243b; --on-band: #f3eee1; --band-muted: #a3b2c6;
+  --trou: #5b4314; --check: #ede7da; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 780px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 72px; }
+a { color: var(--accent-ink); }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--soft); padding: 0 4px; border-radius: 4px; }
+strong { font-weight: 650; }
+.ph { color: var(--accent-ink); font-weight: 600; }
+.trou { background: var(--trou); color: var(--ink); padding: 0 4px; border-radius: 4px; font-weight: 600; }
+
+.hero { background: var(--band); color: var(--on-band); border-radius: 18px; padding: 26px 24px 24px; position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; right: -90px; top: -110px; width: 280px; height: 280px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 60%, rgba(233,168,63,.42), rgba(233,168,63,.10) 62%, rgba(233,168,63,0) 72%); pointer-events: none; }
+.pill { position: relative; display: inline-block; font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; padding: 5px 12px;
+  border: 1.5px solid var(--on-band); border-radius: 999px; z-index: 1; }
+.hero h1 { position: relative; z-index: 1; margin: 18px 0 0; font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(30px, 7.4vw, 54px); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .sous { position: relative; z-index: 1; margin: 14px 0 0; color: var(--band-muted); font-size: 17px; max-width: 34em; }
+.puces { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.puces span { font-family: var(--font-mono); font-size: 12.5px; padding: 5px 10px; border-radius: 7px; background: rgba(243,238,225,.10); }
+.puces span.or { background: var(--accent); color: #0b1422; font-weight: 700; }
+.actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.btn { font: 700 15px/1 var(--font-body); background: var(--accent); color: #0b1422; border: 0; border-radius: 10px; padding: 13px 18px; cursor: pointer; }
+.btn:focus-visible, .copier:focus-visible, .som a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.note-dl { font-size: 14px; color: var(--band-muted); min-height: 1.2em; }
+.mention { margin: 14px 2px 0; font-size: 13px; color: var(--muted); }
+
+.som { margin-top: 28px; }
+.etiq { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--accent-ink); text-transform: uppercase; }
+.som ol { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 0; }
+.som li { border-bottom: 1px solid var(--line); }
+.som a { display: flex; gap: 12px; align-items: baseline; padding: 10px 2px; color: var(--ink); text-decoration: none; }
+.som a .n { font-family: var(--font-mono); font-weight: 700; color: var(--accent-ink); width: 2ch; flex: none; }
+.som a .t { font-weight: 600; min-width: 0; }
+.lire { margin-top: 18px; background: var(--soft); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+.lire ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+
+.part { margin-top: 44px; scroll-margin-top: 16px; }
+.opener { position: relative; overflow: hidden; background: var(--band); color: var(--on-band); border-radius: 14px; padding: 18px 20px 20px; }
+.opener .gros { position: absolute; right: 14px; top: -14px; font: 900 88px/1 var(--font-display); color: rgba(233,168,63,.22); pointer-events: none; }
+.opener .lab { position: relative; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--accent); text-transform: uppercase; }
+.opener h2 { position: relative; margin: 6px 0 0; font: 800 clamp(23px, 5vw, 30px)/1.12 var(--font-display); text-wrap: balance; max-width: 85%; }
+.part h2:not(.op) { display: flex; align-items: center; gap: 9px; font: 700 20px/1.25 var(--font-display); margin: 30px 0 10px; text-wrap: balance; }
+.part h2:not(.op)::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--accent); flex: none; }
+.part h3 { font-size: 17px; margin: 22px 0 8px; }
+.part p { margin: 0 0 12px; }
+.part ul, .part ol { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 6px; }
+.part ol li::marker { color: var(--accent-ink); font-weight: 700; }
+.part ul li::marker { color: var(--accent-ink); }
+.part ul.check { list-style: none; padding-left: 0; }
+.part ul.check li { position: relative; padding-left: 28px; }
+.part ul.check li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 15px; height: 15px; border: 2px solid var(--check); border-radius: 4px; }
+.encadre { background: var(--soft); border-radius: 12px; padding: 13px 16px; margin: 12px 0 16px; }
+.cta { background: var(--band); color: var(--on-band); border-radius: 14px; padding: 16px 18px; margin: 16px 0; font-size: 17px; font-weight: 500; }
+.tab { overflow-x: auto; margin: 8px 0 16px; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14.5px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+th { background: var(--band); color: var(--on-band); text-align: left; padding: 9px 12px; font-weight: 600; }
+td { padding: 8px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+td:first-child { font-weight: 600; }
+.prompt, .modele { margin: 12px 0 18px; border-radius: 12px; overflow: hidden; }
+.prompt { background: var(--surface); border: 1px solid var(--line); }
+.modele { border: 1.5px dashed var(--muted); background: var(--surface); }
+.hd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 9px 12px; }
+.prompt .hd { background: var(--band); color: var(--on-band); }
+.modele .hd { border-bottom: 1px dashed var(--line); }
+.hd .k { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+.prompt .hd .k { color: var(--accent); }
+.modele .hd .k { color: var(--muted); }
+.hd .t { font-weight: 600; font-size: 15px; flex: 1 1 12em; min-width: 0; }
+.copier { font: 600 13px/1 var(--font-body); padding: 7px 11px; border-radius: 8px; cursor: pointer; border: 1px solid currentColor;
+  background: transparent; color: inherit; margin-left: auto; }
+.bd { padding: 12px 14px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.55; }
+.modele .bd { font-family: var(--font-mono); font-size: 13.5px; line-height: 1.65; }
+.haut { display: inline-block; margin-top: 8px; font-size: 14px; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+.offre{position:relative;margin:30px 0;background:var(--band);color:var(--on-band);border:2px solid var(--ink);border-radius:20px;padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 30px;align-items:center;box-shadow:8px 8px 0 var(--accent)}
+.offre p{margin:0 0 8px;color:var(--band-muted);line-height:1.55}
+.offre .offre-titre{color:var(--on-band);font-family:var(--font-display);font-weight:900;font-size:clamp(22px,3.3vw,28px);line-height:1.15;letter-spacing:-.012em}
+.offre-lab{display:inline-block;background:var(--accent);color:#0b1422;font:800 13px/1 var(--font-body);padding:7px 12px;border-radius:999px;border:2px solid #0b1422;margin-bottom:12px}
+.offre-action{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.offre-btn{display:inline-block;white-space:nowrap;background:var(--accent);color:#0b1422;font:800 16px/1 var(--font-body);text-decoration:none;border:2px solid #0b1422;border-radius:12px;padding:15px 20px;box-shadow:0 5px 0 #000;transition:transform .08s ease,box-shadow .08s ease}
+.offre-btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #000}
+.offre-btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.offre-note{display:inline-flex;align-items:center;gap:6px;font:700 20px/1.1 'Kalam',cursive;color:var(--accent);padding-left:6px}
+.offre-note svg{width:38px;height:23px;flex:none}
+.offre .offre-alt{grid-column:1/-1;font-size:.95rem;margin:6px 0 0;padding-top:14px;border-top:1px dashed rgba(243,238,225,.25)}
+.offre-alt a{color:var(--accent);font-weight:700}
+.offre-haut{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);padding:0;gap:0;overflow:hidden;background:var(--surface);color:var(--ink);align-items:stretch}
+.offre-visuel{background:var(--band);color:var(--accent);padding:28px 24px;display:flex;flex-direction:column;justify-content:center;gap:16px;border-right:2px solid var(--ink)}
+.ov-titre{font:900 clamp(26px,3.4vw,36px)/.92 var(--font-display);text-transform:uppercase;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ov-puces{display:flex;flex-wrap:wrap;gap:8px}
+.ov-puces span{font:700 13px/1 var(--font-body);color:var(--on-band);border:1.5px solid var(--on-band);border-radius:999px;padding:7px 11px}
+.offre-haut .offre-corps{padding:24px 26px 26px}
+.offre-haut p{color:var(--muted)}
+.offre-haut .offre-titre{color:var(--ink)}
+.offre-haut .offre-note{color:var(--accent-ink)}
+.offre-haut .offre-alt{margin:18px 0 0;padding-top:12px;border-top:1px dashed var(--line);color:var(--muted)}
+.offre-haut .offre-alt a{color:var(--accent-ink)}
+@media (max-width:640px){.offre{grid-template-columns:1fr;padding:22px}.offre-haut{grid-template-columns:1fr;padding:0}.offre-visuel{border-right:0;border-bottom:2px solid var(--ink)}.offre-btn{white-space:normal;text-align:center}}
+
+:root{--t-claude:#eaf1fb;--t-claude-b:#9fbde6;--t-claude-i:#3b6fb6;--t-plus:#fff4da;--t-plus-b:#f0c76e;--t-check:#eaf5ec;--t-check-b:#93cba2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--t-claude:#12223a;--t-claude-b:#2c4f80;--t-claude-i:#7fa8e0;--t-plus:#2a2113;--t-plus-b:#7a5a1c;--t-check:#11261b;--t-check-b:#2f6b49}}
+:root[data-theme="dark"]{--t-claude:#12223a;--t-claude-b:#2c4f80;--t-claude-i:#7fa8e0;--t-plus:#2a2113;--t-plus-b:#7a5a1c;--t-check:#11261b;--t-check-b:#2f6b49}
+body.v2{margin:0;font-size:17px;line-height:1.72}
+body.v2 .wrap{max-width:740px;padding-block:24px 104px}
+.hero2{width:min(1080px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:48px;align-items:center;padding:40px 0 8px}
+.hero2 .pill{border:1.5px solid var(--ink);color:var(--ink);font:700 13px/1 var(--font-body);letter-spacing:0;padding:8px 13px}
+.hero2 h1{margin:22px 0 0;font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(38px,5.6vw,66px);line-height:.95;letter-spacing:-.025em;text-wrap:balance;color:var(--ink)}
+.hero2 h1 em{font-style:normal;color:var(--accent)}
+.hero2 .sous{margin:22px 0 0;font-size:19px;line-height:1.55;color:var(--muted);max-width:30em}
+.hero2 .puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.hero2 .puces span{font:600 14px/1 var(--font-body);padding:10px 13px;border-radius:999px;background:var(--surface);border:1.5px solid var(--ink);color:var(--ink)}
+.hero2 .puces b{color:var(--accent-ink);font-weight:800}
+.auteur{background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:8px 8px 0 var(--accent)}
+.auteur .qui{display:flex;gap:14px;align-items:center}
+.auteur .avatar{width:54px;height:54px;border-radius:50%;background:var(--band);color:var(--accent);display:grid;place-items:center;font:900 19px/1 var(--font-display);flex:none;border:2px solid var(--ink)}
+.auteur .avatar.photo{width:68px;height:68px;object-fit:cover;padding:0;background:transparent;box-shadow:3px 3px 0 var(--ink)}
+.auteur .nom{font:800 22px/1.2 var(--font-display)}
+.auteur ul{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px dashed var(--line);display:grid;gap:11px;font-size:15.5px;line-height:1.45}
+.auteur li{position:relative;padding-left:28px}
+.auteur li::before{content:"";position:absolute;left:0;top:.15em;width:18px;height:18px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%230b1422' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+body.v2 .mention{margin:28px 0 0;font-size:13px}
+body.v2 .offre{margin:48px 0}
+body.v2 .som{margin-top:64px}
+body.v2 .etiq{font:900 28px/1.1 var(--font-display);letter-spacing:-.015em;text-transform:none;color:var(--ink)}
+body.v2 .som ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+body.v2 .som ol>li{border:1.5px solid var(--ink);border-radius:14px;background:var(--surface);box-shadow:3px 3px 0 var(--ink);transition:transform .1s ease,box-shadow .1s ease}
+body.v2 .som ol>li:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent)}
+body.v2 .som ol a{padding:14px 16px;align-items:center;gap:14px;height:100%}
+body.v2 .lire li{border:0}
+body.v2 .som a .n{font:900 24px/1 var(--font-display);width:2.1ch;color:var(--accent)}
+body.v2 .som a .t{font-weight:650;line-height:1.3}
+body.v2 .lire{border:1.5px solid var(--ink);border-radius:16px;padding:18px 20px;margin-top:26px}
+body.v2 .part{margin-top:128px;scroll-margin-top:24px}
+body.v2 .opener{background:none;color:var(--ink);padding:0;border-radius:0;overflow:visible}
+body.v2 .opener .gros{position:static;display:block;font:900 clamp(76px,15vw,128px)/.82 var(--font-display);color:var(--accent);letter-spacing:-.045em;margin:0 0 14px}
+body.v2 .opener .lab{font:600 15px/1.4 var(--font-body);letter-spacing:0;text-transform:none;color:var(--muted)}
+body.v2 .opener h2{font:900 clamp(31px,5.4vw,46px)/1.04 var(--font-display);letter-spacing:-.022em;max-width:none;margin:6px 0 0}
+body.v2 .opener h2::after{content:"";display:block;width:150px;height:14px;margin-top:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 14'%3E%3Cpath d='M3 9 C 20 2, 35 13, 52 7 S 85 2, 100 8 S 130 12, 147 5' fill='none' stroke='%23e9a83f' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center/150px 14px}
+body.v2 .part h2:not(.op){font-size:23px;margin:52px 0 14px}
+body.v2 .part h2:not(.op)::before{width:10px;height:10px;border-radius:3px}
+body.v2 .part p{margin:0 0 16px}
+body.v2 .part ul,body.v2 .part ol{gap:9px}
+.bloc{border-radius:18px;padding:24px 26px;margin:44px 0;border:2px solid var(--ink)}
+body.v2 .bloc>h2:first-child{margin-top:0}
+.bloc>:last-child{margin-bottom:0}
+.bloc-claude{background:var(--t-claude);box-shadow:6px 6px 0 var(--t-claude-b)}
+.bloc-plus{background:var(--t-plus);box-shadow:6px 6px 0 var(--t-plus-b)}
+body.v2 .bloc>h2::before{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink)}
+body.v2 .bloc-claude>h2::before{background:var(--t-claude-i) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z' fill='white'/%3E%3C/svg%3E") center/15px no-repeat}
+body.v2 .bloc-plus>h2::before{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.6a4.6 4.6 0 0 0-2.7 8.3V12h5.4V9.9A4.6 4.6 0 0 0 8 1.6z' fill='%230b1422'/%3E%3Crect x='5.6' y='12.9' width='4.8' height='1.6' rx='.8' fill='%230b1422'/%3E%3C/svg%3E") center/15px no-repeat}
+body.v2 .part ul.check{background:var(--t-check);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--t-check-b);border-radius:18px;padding:22px 24px;gap:13px}
+body.v2 .part ul.check li{padding-left:34px}
+body.v2 .part ul.check li::before{width:19px;height:19px;top:.22em;border-radius:5px;background:var(--surface)}
+body.v2 ol.flux{list-style:none;counter-reset:etape;padding-left:0;gap:0;margin:10px 0 28px}
+body.v2 ol.flux>li{counter-increment:etape;position:relative;padding:0 0 28px 62px;min-height:42px}
+body.v2 ol.flux>li::before{content:counter(etape);position:absolute;left:0;top:-3px;width:40px;height:40px;border-radius:11px;background:var(--accent);color:#0b1422;font:900 19px/36px var(--font-display);text-align:center;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+body.v2 ol.flux>li::after{content:"";position:absolute;left:19px;top:46px;bottom:6px;width:0;border-left:2px dashed var(--muted)}
+body.v2 ol.flux>li:last-child{padding-bottom:0}
+body.v2 ol.flux>li:last-child::after{display:none}
+body.v2 ol.flux>li>strong:first-child{display:block;font:800 18.5px/1.3 var(--font-display);margin-bottom:3px}
+body.v2 .prompt{background:var(--band);color:var(--on-band);border:2px solid var(--ink);border-radius:18px;margin:26px 0 32px;box-shadow:6px 6px 0 var(--accent)}
+body.v2 .prompt .hd{background:transparent;border-bottom:1px dashed rgba(243,238,225,.22);padding:15px 18px}
+body.v2 .prompt .bd{font-family:var(--font-mono);font-size:14px;line-height:1.72;padding:17px 18px 22px}
+body.v2 .prompt .ph{color:var(--accent)}
+body.v2 .prompt .copier{background:var(--accent);color:#0b1422;border:2px solid #0b1422;font-weight:800;box-shadow:0 3px 0 #000}
+body.v2 .modele{border:2px dashed var(--ink);border-radius:18px;margin:26px 0 32px}
+body.v2 .modele .hd{padding:15px 18px}
+body.v2 .modele .bd{padding:17px 18px 22px}
+body.v2 .modele .copier{border-width:2px;font-weight:700}
+body.v2 .encadre{border:2px solid var(--ink);border-radius:18px;padding:20px 24px;margin:26px 0;background:var(--t-plus)}
+body.v2 .tab{border:2px solid var(--ink);border-radius:18px;margin:18px 0 28px;box-shadow:5px 5px 0 var(--line)}
+body.v2 .haut{margin-top:28px}
+body.v2 footer{margin-top:96px}
+@media (max-width:820px){.hero2{width:auto;margin-left:0;transform:none;grid-template-columns:1fr;gap:28px;padding-top:20px}}
+@media (max-width:640px){body.v2{font-size:16.5px}body.v2 .som ol{grid-template-columns:1fr}body.v2 .part{margin-top:96px}.bloc{padding:20px}body.v2 ol.flux>li{padding-left:56px}}
+@media (prefers-reduced-motion: reduce){.offre-btn,body.v2 .som ol>li{transition:none}}
+
+.schema{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr) 52px minmax(0,1fr);align-items:center;gap:6px;margin:40px 0 12px;color:var(--ink)}
+.sc-pas{position:relative;border:2px solid var(--ink);border-radius:255px 22px 225px 22px/22px 225px 22px 255px;padding:16px 18px 18px;background:var(--surface)}
+.sc-pas:nth-of-type(1){transform:rotate(-1.2deg)}
+.sc-pas:nth-of-type(2){transform:rotate(.9deg)}
+.sc-pas:nth-of-type(3){transform:rotate(-.6deg)}
+.sc-lab{display:block;font:700 21px/1.1 'Kalam',cursive;color:var(--accent-ink)}
+body.v2 .schema p{margin:6px 0 0;font:400 17px/1.3 'Kalam',cursive}
+.sc-claude{background:var(--trou);box-shadow:5px 5px 0 var(--ink)}
+.sc-claude .sc-lab{color:var(--ink)}
+.sc-fleche{width:52px;height:26px;color:var(--ink);justify-self:center}
+@media (max-width:640px){.schema{grid-template-columns:1fr;gap:4px}.sc-fleche{transform:rotate(90deg);height:40px}}
+
+.apropos{margin:30px 0 10px}
+.apropos-carte{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:26px 28px;box-shadow:8px 8px 0 var(--accent)}
+.apropos-photo{display:flex;flex-direction:column;align-items:center;gap:8px}
+.apropos-photo img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:block}
+.apropos-note{display:inline-flex;align-items:flex-start;gap:4px;font:700 19px/1 'Kalam',cursive;color:var(--accent-ink);transform:rotate(-5deg);white-space:nowrap}
+.apropos-note svg{width:30px;height:18px;flex:none;transform:scaleX(-1)}
+.apropos-parcours .marque{white-space:nowrap}
+body.v2 .apropos-txt p{margin:0 0 12px;font-size:17px;line-height:1.5;color:var(--ink)}
+body.v2 .apropos-txt .apropos-nom{font:900 clamp(26px,4.2vw,34px)/1.05 var(--font-display);letter-spacing:-.015em;margin:0 0 10px}
+.apropos-lien{font-weight:700;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.apropos-lien:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.apropos-parcours{margin-top:36px}
+body.v2 .mention-mesure{margin:28px 0 0;font-size:13px;color:var(--muted)}
+.sc-plus{width:26px;height:26px;color:var(--ink);justify-self:center}
+@media (max-width:640px){.apropos-carte{grid-template-columns:1fr;gap:16px;padding:22px}.apropos-photo{flex-direction:row;gap:12px}.apropos-photo img{width:84px;height:84px}.apropos-note svg{transform:none}}
+
+body.v2 .objectif{margin:18px 0 0;font:600 16.5px/1.5 var(--font-body);color:var(--muted)}
+body.v2 .objectif code{font:700 14.5px/1 var(--font-mono);background:var(--accent);color:#0b1422;border:1.5px solid #0b1422;border-radius:7px;padding:3px 7px}
+.bloc-skill{background:var(--band);color:var(--on-band);box-shadow:6px 6px 0 var(--accent)}
+body.v2 .bloc-skill>h2{color:var(--on-band)}
+body.v2 .bloc-skill>h2::before{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M9.2 1.2 3.4 9h4l-1 5.8L12.6 7h-4z' fill='%230b1422'/%3E%3C/svg%3E") center/15px no-repeat}
+body.v2 .bloc-skill p{color:var(--band-muted)}
+body.v2 .bloc-skill code{background:rgba(233,168,63,.16);color:var(--accent)}
+body.v2 .bloc-skill .ph{color:var(--accent)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.badge{font:700 14.5px/1 var(--font-mono);background:var(--accent);color:#0b1422;border:2px solid #0b1422;border-radius:9px;padding:8px 11px;box-shadow:0 3px 0 #000}
+.badge.routine{font-family:var(--font-body);font-weight:700;background:transparent;color:var(--accent);border-color:var(--accent);box-shadow:none}
+body.v2 .som .t .sk{display:block;margin-top:4px;font:600 12.5px/1.3 var(--font-mono);color:var(--accent-ink)}
+
+body.v2 .part ol.ag-index{list-style:none;padding:0;margin:26px 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+body.v2 .part ol.ag-index li{margin:0}
+.ag-index a{display:flex;gap:10px;align-items:baseline;padding:9px 2px;border-bottom:1px dashed var(--line);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
+.ag-index a:hover{color:var(--accent-ink)}
+.ag-index a span{flex:none;width:2.2ch;font:800 13px/1 var(--font-mono);color:var(--accent-ink)}
+.agent{margin:44px 0 0;padding:24px 24px 4px;background:var(--surface);border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--soft);scroll-margin-top:24px}
+.ag-tete{display:flex;align-items:center;gap:14px}
+.ag-num{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--accent);color:#0b1422;font:900 19px/1 var(--font-display);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+body.v2 .part .agent h3{margin:0;font:900 clamp(21px,3.2vw,25px)/1.15 var(--font-display);letter-spacing:-.012em}
+body.v2 .part .agent p.ag-quand{margin:14px 0 0;font-size:15px;color:var(--muted)}
+.ag-quand b{color:var(--ink);font-weight:700}
+.ag-routine{display:inline-block;margin-left:8px;padding:5px 10px;border-radius:999px;font:700 12.5px/1 var(--font-body);color:var(--t-claude-i);background:var(--t-claude);border:1.5px solid var(--t-claude-b);vertical-align:1px}
+.ag-fiche{margin:14px 0 0;border-top:1px dashed var(--line)}
+.ag-fiche>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.ag-fiche dt{font:800 11.5px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);padding-top:3px}
+.ag-fiche dd{margin:0;line-height:1.5}
+.src{display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:999px;font:700 13px/1 var(--font-body);color:var(--ink);border:1.5px solid var(--ink);background:var(--surface)}
+.src-offres{background:var(--trou);border-color:var(--accent-ink)}
+.src-mails{background:var(--t-claude);border-color:var(--t-claude-b)}
+.src-agenda{background:var(--t-check);border-color:var(--t-check-b)}
+.src-cr{background:var(--t-plus);border-color:var(--t-plus-b)}
+.src-fichier{background:var(--soft);border-color:var(--muted)}
+.src-colle{border-style:dashed;border-color:var(--muted)}
+body.v2 .part .agent .prompt{margin:20px 0 24px;box-shadow:5px 5px 0 var(--accent)}
+body.v2 .part ul.sources{list-style:none;padding-left:0;gap:12px}
+.sources li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:baseline}
+.sources .src{justify-self:start;margin:0}
+.catalogue{margin:18px 0 0;max-height:320px;overflow:auto;overscroll-behavior:contain;padding:12px 14px;border:1px dashed rgba(243,238,225,.32);border-radius:10px;font-size:12.5px;line-height:1.6;color:rgba(243,238,225,.86)}
+body.v2 .part .catalogue p{margin:0}
+.catalogue:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){body.v2 .part ol.ag-index{grid-template-columns:1fr}.agent{padding:20px 18px 2px}.ag-fiche>div{grid-template-columns:1fr;gap:6px}.sources li{grid-template-columns:1fr;gap:6px}}
+
+.capture{display:none;margin:52px 0 0;background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:28px 28px 22px;box-shadow:8px 8px 0 var(--accent)}
+.verrou .capture{display:block}
+.verrou .guide{display:none}
+.cap-grille{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 30px;align-items:start}
+.cap-titre{font:900 clamp(26px,4.4vw,34px)/1.08 var(--font-display);letter-spacing:-.018em;margin:0 0 8px;color:var(--ink)}
+.cap-intro{margin:0 0 22px;color:var(--muted)}
+.cap-champ{display:grid;gap:6px;margin:0 0 14px;font-weight:600;line-height:1.3}
+.cap-champ input{font:400 17px/1.4 var(--font-body);color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-radius:10px;padding:11px 13px;width:100%;box-sizing:border-box}
+.cap-champ input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cap-champ input[aria-invalid="true"]{border-color:#a3261b}
+.cap-erreur{margin:-6px 0 14px;color:#a3261b;font-weight:700;font-size:15px;line-height:1.4}
+.cap-piege{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.cap-form .offre-btn{cursor:pointer;min-width:240px;margin-top:8px}
+.cap-form .offre-btn[disabled]{opacity:.7;cursor:progress;transform:none}
+.cap-livre{--l:180px;align-self:center;padding:8px 16px 18px 4px;perspective:1100px;filter:drop-shadow(calc(var(--l)*.055) calc(var(--l)*.055) 0 var(--accent))}
+.livre{position:relative;width:var(--l);height:calc(var(--l)*1.38);font-size:calc(var(--l)/10);transform-style:preserve-3d;transform:rotateY(-24deg)}
+.livre-dos,.livre-pages,.livre-couv{position:absolute;box-sizing:border-box}
+.livre-dos{inset:0;border-radius:2px 7px 7px 2px;background:var(--band);transform:translateZ(calc(var(--l)*-.075))}
+.livre-pages{top:3px;bottom:3px;left:calc(var(--l)*.925 - 3px);width:calc(var(--l)*.15);background:repeating-linear-gradient(90deg,#f7f2e6 0 2px,#e3dac6 2px 3px);transform:rotateY(90deg)}
+.livre-couv{inset:0;display:flex;flex-direction:column;padding:1em .9em .9em 1.25em;border-radius:2px 7px 7px 2px;color:var(--on-band);background:linear-gradient(90deg,rgba(0,0,0,.4) 0 2px,rgba(255,255,255,.08) 2px 8px,transparent 8px),linear-gradient(150deg,rgba(255,255,255,.12),transparent 42%),var(--band);transform:translateZ(calc(var(--l)*.075))}
+.lc-titre{margin:0;font:900 1.34em/.92 var(--font-display);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.lc-titre em{font-style:normal;color:var(--accent)}
+.lc-sous{margin:.6em 0 0;font:600 .62em/1.3 var(--font-body);color:rgba(243,238,225,.8)}
+.lc-points{margin:auto 0 0;aspect-ratio:2/1;background:radial-gradient(circle closest-side,var(--accent) 58%,transparent 64%) 0 0/10% 20%}
+.lc-auteur{margin:.9em 0 0;padding-top:.65em;border-top:1.5px solid rgba(243,238,225,.25);font:700 .6em/1 var(--font-body);letter-spacing:.01em}
+.cap-merci{margin:40px 0 0;padding:14px 18px;border:2px solid var(--ink);border-radius:14px;background:var(--trou);font-weight:700;box-shadow:4px 4px 0 var(--ink);scroll-margin-top:16px}
+.cap-merci:focus{outline:none}
+@media (max-width:640px){.capture{padding:22px 18px 18px;margin-top:40px}.cap-form .offre-btn{width:100%;min-width:0}.cap-grille{grid-template-columns:1fr}.cap-livre{--l:120px;order:-1;justify-self:center;padding:4px 14px 14px 0}}
+</style>
+<script>(function(){try{if(localStorage.getItem('mc_guide_ok')==='1')return}catch(e){}document.documentElement.classList.add('verrou')})();</script>
+</head>
+<body class="v2">
+<div class="wrap">
+<header class="hero2">
+  <div class="hero-txt">
+    <span class="pill">Guide gratuit</span>
+    <h1>50 agents <em>Claude</em> pour ton cabinet de recrutement</h1>
+    <p class="sous">Les prompts qui préparent tes appels, résument tes rendez-vous, relancent tes prospects, analysent ta prospection et organisent ta semaine. Ils lisent et ils proposent : c'est toi qui valides et qui envoies.</p>
+    <div class="puces"><span><b>50</b> agents</span><span><b>5</b> familles de 10</span><span><b>50</b> prompts prêts à coller</span><span><b>0</b> mail envoyé sans toi</span></div>
+  </div>
+  <aside class="auteur" aria-label="L'auteur">
+    <div class="qui"><img class="avatar photo" src="bastien-hue.png" alt="Bastien Hüe" width="64" height="64"><div class="nom">Bastien Hüe</div></div>
+    <ul><li>J'accompagne les consultants qui veulent automatiser leurs tâches avec l'IA.</li><li>J'ai créé Mini-Clay, qui prospecte à ta place et t'amène des leads.</li></ul>
+  </aside>
+</header>
+
+<section class="capture" id="capture" aria-labelledby="cap-titre">
+<div class="cap-grille">
+<div class="cap-texte">
+  <h2 class="cap-titre" id="cap-titre">Les 50 agents, juste en dessous</h2>
+  <p class="cap-intro">Ton prénom et ton email, et le guide s'ouvre tout de suite : les 50 fiches, leurs prompts, et le prompt maître qui installe tes agents en une conversation.</p>
+  <form class="cap-form" id="cap-form" novalidate>
+    <label class="cap-champ">Ton prénom<input id="cap-prenom" name="prenom" autocomplete="given-name" maxlength="60" aria-describedby="cap-err-prenom"></label>
+    <p class="cap-erreur" id="cap-err-prenom" role="alert" hidden></p>
+    <label class="cap-champ">Ton email<input id="cap-email" type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="cap-err-email"></label>
+    <p class="cap-erreur" id="cap-err-email" role="alert" hidden></p>
+    <div class="cap-piege" aria-hidden="true"><label>Site<input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
+    <button type="submit" class="offre-btn" id="cap-btn">Ouvrir le guide</button>
+  </form>
+</div>
+<div class="cap-livre" aria-hidden="true">
+  <div class="livre">
+    <div class="livre-dos"></div>
+    <div class="livre-pages"></div>
+    <div class="livre-couv">
+      <p class="lc-titre">50 agents<br><em>Claude</em></p>
+      <p class="lc-sous">pour ton cabinet de recrutement</p>
+      <div class="lc-points"></div>
+      <p class="lc-auteur">Bastien Hüe</p>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<div class="guide" id="guide">
+<aside class="offre offre-haut" aria-label="Accompagnement">
+  <div class="offre-visuel">
+    <span class="ov-titre">Diagnostic gratuit</span>
+    <span class="ov-puces"><span>20 minutes</span><span>8 questions</span></span>
+  </div>
+  <div class="offre-corps">
+    <span class="offre-lab">Mon accompagnement</span>
+    <p class="offre-titre">Ce guide te donne les 50 agents.</p>
+    <p>Si tu préfères, on installe les premiers ensemble, chez toi, séance après séance.</p>
+    <div class="offre-action"><a class="offre-btn" href="/diagnostic/" target="_blank" rel="noopener" data-offre="agents-haut">Mon diagnostic gratuit →</a><span class="offre-note"><svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M37 19 C 27 22, 13 18, 8 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3.5 12 L8 5 L14.5 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>20 minutes, c'est offert</span></div>
+    <p class="offre-alt">Tu veux surtout que ta prospection soit prête chaque matin ? C'est le travail de Mini-Clay : <a href="/diagnostic/" target="_blank" rel="noopener" data-offre="agents-mini-clay-haut">on en parle au même rendez-vous</a>.</p>
+  </div>
+</aside>
+
+<p class="cap-merci" id="cap-merci" role="status" tabindex="-1" hidden></p>
+
+<nav class="som" id="sommaire" aria-label="Sommaire">
+  <div class="etiq">Sommaire</div>
+  <ol><li><a href="#p-avant"><span class="n"></span><span class="t">Avant de commencer : ce qu'il te faut, et les règles</span></a></li><li><a href="#p-maitre"><span class="n"></span><span class="t">Le prompt maître : installer tes agents en une conversation</span></a></li><li><a href="#p-depart"><span class="n"></span><span class="t">Par où commencer : 5 agents pour ton premier jour</span></a></li><li><a href="#p-01"><span class="n">01</span><span class="t">Préparer tes appels de prospection<span class="sk">10 agents</span></span></a></li><li><a href="#p-02"><span class="n">02</span><span class="t">Résumer tes rendez-vous clients<span class="sk">10 agents</span></span></a></li><li><a href="#p-03"><span class="n">03</span><span class="t">Relancer tes prospects et tes clients<span class="sk">10 agents</span></span></a></li><li><a href="#p-04"><span class="n">04</span><span class="t">Analyser ta prospection<span class="sk">10 agents</span></span></a></li><li><a href="#p-05"><span class="n">05</span><span class="t">Organiser ta semaine<span class="sk">10 agents</span></span></a></li><li><a href="#p-skills"><span class="n"></span><span class="t">En faire des skills et des routines</span></a></li><li><a href="#p-apropos"><span class="n"></span><span class="t">Qui a écrit ce guide</span></a></li></ol>
+</nav>
+
+<section class="part" id="p-avant"><div class="opener"><div class="lab">Avant de commencer</div><h2 class="op">Ce qu'il te faut, et les règles</h2></div><p>Ici, un agent, c'est un prompt qui fait une seule chose, toujours de la même façon. Tu le colles dans Claude, il lit ce dont il a besoin et il te rend un résultat : une fiche prospect, un brouillon de mail, un résumé.</p><figure class="schema" aria-label="Un agent en un coup d'œil"><div class="sc-pas sc-toi"><span class="sc-lab">Tu donnes</span><p>Un nom d'entreprise, une offre, tes notes de rendez-vous.</p></div><svg class="sc-fleche" viewBox="0 0 56 28" aria-hidden="true" focusable="false"><path d="M3 17 C 16 7, 32 25, 49 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M40.5 8.5 L50 13 L42 19.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="sc-pas sc-claude"><span class="sc-lab">L'agent prépare</span><p>Il lit ses sources et te rend une fiche, un résumé ou un brouillon.</p></div><svg class="sc-fleche" viewBox="0 0 56 28" aria-hidden="true" focusable="false"><path d="M3 17 C 16 7, 32 25, 49 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M40.5 8.5 L50 13 L42 19.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="sc-pas sc-toi"><span class="sc-lab">Tu valides</span><p>Tu relis, tu corriges, et c'est toi qui envoies.</p></div></figure><h2>La même base pour les 50</h2><p>Les agents puisent dans les mêmes sources. Chaque fiche dit lesquelles il a le droit de lire.</p><ul class="sources"><li><span class="src src-offres">Offres</span><span>Les offres que publient tes prospects : leur page carrière et tes jobboards, lus avec Claude in Chrome ou la recherche web.</span></li><li><span class="src src-mails">Mails</span><span>Ta messagerie, par son connecteur (Gmail ou Outlook). Les agents y lisent et y préparent des brouillons.</span></li><li><span class="src src-agenda">Agenda</span><span>Ton agenda, par son connecteur. Rien ne s'y pose sans ton accord.</span></li><li><span class="src src-cr">Comptes rendus</span><span>Tes notes, tes transcriptions et tes documents (propositions, fiches clients), dans ton espace de stockage (Google Drive ou OneDrive).</span></li><li><span class="src src-fichier">Fichier</span><span>Ton fichier de prospection : un tableur, ou ton CRM, lu par son connecteur MCP ou son API, sinon par Claude in Chrome ou un export.</span></li><li><span class="src src-web">Web</span><span>La recherche web de Claude : actualités, sites des entreprises.</span></li><li><span class="src src-colle">Ce que tu colles</span><span>Le texte que tu lui donnes dans la conversation : une offre, des notes, un mail.</span></li></ul><h2>Ce qu'il te faut</h2><ul><li><strong>Un abonnement payant à Claude.</strong> Les Projets, les connecteurs et l'extension Claude in Chrome sont réservés aux offres payantes.</li><li><strong>Tes connecteurs branchés :</strong> ta messagerie, ton agenda et ton espace de stockage, Google ou Microsoft selon ce que tu utilises. Claude ne voit que ce que tu lui ouvres. Ton CRM ou ton ATS a peut-être aussi un connecteur MCP ou une API : ce sont des portes d'accès qu'il ouvre à Claude. Le prompt maître le vérifie avec toi.</li><li><strong>L'extension <a href="https://claude.com/claude-in-chrome" target="_blank" rel="noopener">Claude in Chrome</a></strong>, pour lire les offres sur les pages carrière et les jobboards, et ton CRM s'il n'a ni connecteur ni API.</li><li><strong>Un Projet « Mon cabinet »</strong> avec tes consignes : qui tu es, ce que tu recrutes, tes clients, ta façon d'écrire, tes outils, tes règles. Chaque agent part de ce que Claude sait déjà sur toi.</li></ul><p>L'installation pas à pas, avec le prompt qui écrit tes consignes, est dans mon guide du recrutement avec Claude : <a href="/guide-claude-recrutement/#p-avantdecommencer">installer et paramétrer Claude en 20 minutes</a>.</p><h2>Les règles des 50 agents</h2><ol class="flux"><li><strong>Ils lisent et ils proposent.</strong>Ils te rendent une fiche, un résumé, un tableau ou un brouillon. Rien ne part sans toi.</li><li><strong>Les mails restent en brouillon.</strong>C'est toi qui relis et qui cliques sur Envoyer. Un rendez-vous ne se pose dans ton agenda qu'après ton accord.</li><li><strong>Rien d'automatique sur LinkedIn.</strong>LinkedIn restreint les comptes qui automatisent des actions. Les agents écrivent tes messages ; c'est toi qui les envoies.</li><li><strong>Ils n'inventent rien.</strong>Ce qu'ils ne trouvent pas, ils l'écrivent « non trouvé ». Ils te donnent des fonctions, jamais un nom ni une adresse devinés.</li><li><strong>Un agent, une tâche.</strong>Ne les fusionne pas : plusieurs petits agents précis font mieux qu'un gros qui fait tout.</li></ol><div class="bloc bloc-plus"><h2>Tes données</h2><ul><li>Vérifie dans les paramètres de confidentialité de Claude que tes conversations ne servent pas à entraîner les modèles.</li><li>Demande l'accord de ton interlocuteur avant d'enregistrer un appel ou un rendez-vous.</li><li>Donne aux agents le minimum : le parcours d'un candidat suffit souvent, sans son numéro ni son adresse.</li></ul></div><h2>Comment lire une fiche</h2><ul><li><strong>Quand</strong> le lancer, et <strong>ce qu'il fait</strong>, en une phrase.</li><li><strong>Ce qu'il a le droit de lire</strong> : ses sources, parmi les sept ci-dessus.</li><li><strong>Ce qu'il te rend</strong> : une fiche, un résumé, un tableau ou un brouillon.</li><li><strong>Le prompt</strong>, à copier tel quel. Remplace les <span class="ph">[crochets]</span> par tes informations. S'ils sont déjà dans les consignes de ton Projet, Claude les y trouve.</li><li><strong>Routine possible</strong> : cet agent peut tourner seul, chaque jour, chaque semaine ou chaque mois (dernière partie du guide).</li></ul><p>Les menus de Claude changent vite. Si un réglage n'est pas où tu l'attends, demande à Claude lui-même où il se trouve aujourd'hui.</p><a class="haut" href="#sommaire">Retour au sommaire</a></section>
+<section class="part" id="p-maitre"><div class="opener"><div class="lab">Le prompt maître</div><h2 class="op">Installer tes agents en une conversation</h2></div><p>Un seul prompt pour tout mettre en place. Claude te pose quelques questions sur ton cabinet, choisit tes agents avec toi en commençant par les <a href="#p-depart">cinq du premier jour</a>, en fait des skills, les teste sur un vrai dossier et programme ceux qui peuvent tourner seuls.</p><div class="prompt prompt-maitre"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le prompt maître, suivi du catalogue des 50 agents</span><button class="copier" type="button">Copier</button></div><div class="bd">Je veux installer dans Claude les agents du guide « 50 agents Claude pour ton cabinet de recrutement » de Bastien Hüe. Le catalogue des 50 agents est collé à la suite de ce message : tu y as toutes les fiches et tous les prompts, sans aller sur le web.
+Avance étape par étape, et attends ma réponse avant de passer à l'étape suivante.
+
+1. Mon cabinet. Pose-moi ces questions en un seul message : mes spécialités (les métiers et les secteurs que je recrute), la taille de mon cabinet (seul, ou avec combien de consultants), ma messagerie et mon agenda (Gmail, Outlook ou autre), mon CRM ou mon ATS (ou le tableur où je suis ma prospection), ce que je fais sur LinkedIn et les jobboards que je consulte. Si les consignes de mon Projet répondent déjà à une question, ne me la repose pas. Regarde aussi quels connecteurs sont branchés : messagerie, agenda, stockage, Claude in Chrome. Dis-moi ceux qui manquent et à quels agents ils servent. Pour mon CRM ou mon ATS, cherche s'il a un connecteur MCP ou une API, sur le site de l'éditeur ou dans l'outil avec Claude in Chrome. Tu ne crées aucune clé d'accès et tu ne changes aucun réglage : si une clé est nécessaire, c'est moi qui la crée.
+
+2. Le choix des agents. Propose-moi d'abord les cinq agents du premier jour : 01 La fiche prospect, 12 Le compte rendu de rendez-vous, 21 Les relances dues, 35 Le portefeuille de prospects, 42 Le brief du matin. Puis propose-moi au plus cinq autres agents du catalogue, ceux qui collent le mieux à mon cabinet, avec pour chacun une phrase sur ce qu'il m'apporte. Je choisis, et tu ne crées rien avant mon choix.
+
+Ensuite, prends les agents choisis un par un. Pour chacun, fais les étapes 3, 4 et 5, puis passe au suivant quand je te le dis.
+
+3. Le skill. Pars du prompt de l'agent, tel qu'il est dans le catalogue, et fais-en un skill avec un nom court, par exemple /fiche-prospect. Un agent, un skill : ne les fusionne pas. Pour chaque outil dont le skill a besoin, passe par son connecteur MCP, sinon par son API ; s'il n'a ni l'un ni l'autre, c'est Claude in Chrome qui le lit dans l'outil, comme je le ferais. Si tu ne sais pas ce qu'il a, cherche sur le site de l'éditeur ou demande-le-moi. Remplace les crochets par mes informations quand tu les connais, et demande-moi les autres. Garde ses règles : il lit, il propose, il prépare des brouillons. Il n'envoie rien, ne supprime rien et n'agit jamais sur LinkedIn. Écris ses consignes, montre-les-moi pour que je les corrige, puis enregistre-le.
+
+4. Le test. Lance le skill avec moi sur un vrai dossier de ma semaine : une entreprise à appeler, les notes d'un rendez-vous ou ma messagerie, selon l'agent. Montre-moi le résultat et demande-moi ce qui ne va pas. Corrige ses consignes et relance-le, jusqu'à ce que le résultat me convienne.
+
+5. La routine. Si sa fiche dit « Routine possible : oui », propose-moi un rythme qui suit son « Quand le lancer », par exemple chaque jour ouvré à 8 h ou chaque lundi à 8 h. Programme-le seulement avec mon accord. À chaque passage, il fait son travail sans écrire à personne d'autre que moi. Puis il m'envoie le résultat par mail, avec en tête ce qui demande mon attention aujourd'hui. Si tu ne peux pas programmer de tâche ici, prépare-moi le texte à coller dans Claude Cowork, l'application de bureau de Claude.
+
+6. Le récapitulatif. Quand tout est installé, fais-moi un tableau : chaque skill, le nom à taper pour l'appeler, quand le lancer, et pour chaque routine, son jour et son heure. Ajoute ce qui me reste à faire, par exemple un connecteur à brancher ou une clé d'API à créer.
+
+Règles : rien n'est envoyé ni supprimé sans ma validation. Les mails à mes contacts restent en brouillon, et les routines n'écrivent qu'à moi. Rien ne se pose dans mon agenda sans mon accord, et rien d'automatique sur LinkedIn. Quand une fiche dit que l'agent ne modifie rien, son skill reste en lecture seule. Tu n'inventes rien : ce que tu ne sais pas sur mon cabinet, tu me le demandes.<div class="catalogue" tabindex="0" role="region" aria-label="Le catalogue des 50 agents, copié avec le prompt"><p>LE CATALOGUE DES 50 AGENTS
+Les 50 fiches du guide, rangées en 5 familles. Chaque fiche donne le nom de l'agent, quand le lancer, ce qu'il fait, ce qu'il a le droit de lire, ce qu'il rend, s'il peut tourner seul, et son prompt.
+Les fiches sont écrites pour le recruteur : quand elles disent « tu », c'est de moi qu'il s'agit. Les prompts, eux, te sont adressés. Les [crochets] sont à remplacer par mes informations.
+
+LES SOURCES QU'UN AGENT PEUT AVOIR LE DROIT DE LIRE
+Offres : les offres que publient tes prospects : leur page carrière et tes jobboards, lus avec Claude in Chrome ou la recherche web.
+Mails : ta messagerie, par son connecteur (Gmail ou Outlook). Les agents y lisent et y préparent des brouillons.
+Agenda : ton agenda, par son connecteur. Rien ne s'y pose sans ton accord.
+Comptes rendus : tes notes, tes transcriptions et tes documents (propositions, fiches clients), dans ton espace de stockage (Google Drive ou OneDrive).
+Fichier : ton fichier de prospection : un tableur, ou ton CRM, lu par son connecteur MCP ou son API, sinon par Claude in Chrome ou un export.
+Web : la recherche web de Claude : actualités, sites des entreprises.
+Ce que tu colles : le texte que tu lui donnes dans la conversation : une offre, des notes, un mail.
+
+FAMILLE 1 : PRÉPARER TES APPELS DE PROSPECTION
+
+AGENT 01 : La fiche prospect
+Quand le lancer : avant un premier appel
+Ce qu'il fait : Rassemble sur une page ce qu'il faut savoir d'une entreprise avant de l'appeler.
+Ce qu'il a le droit de lire : Web, Offres, Mails
+Ce qu'il rend : Une fiche prospect d'une page, chaque fait avec sa source.
+Routine possible : non
+Son prompt :
+Prépare la fiche prospect de [nom de l'entreprise], que je vais appeler.
+1. Cherche sur le web son activité, sa taille, ses sites, ses dirigeants (leurs fonctions) et ses actualités des six derniers mois, avec la date et la source de chacune.
+2. Cherche ses offres d'emploi en ligne : sa page carrière, puis [tes jobboards]. Note le poste, la ville, la date de publication et le lien.
+3. Cherche dans ma messagerie nos échanges passés.
+Rends-moi une fiche d'une page, sous cinq titres : L'entreprise en trois lignes, Ce qui bouge, Ses offres en ligne, Notre historique, L'angle de mon appel.
+Règles : tu n'inventes rien. Ce que tu ne trouves pas, tu écris « non trouvé ». Chaque fait a sa source.
+
+AGENT 02 : Le lecteur d'offres
+Quand le lancer : avant d'appeler une entreprise qui recrute
+Ce qu'il fait : Lit les offres d'un prospect et te dit ce qu'elles révèlent de ses besoins.
+Ce qu'il a le droit de lire : Offres
+Ce qu'il rend : Le tableau de ses offres et trois angles d'appel.
+Routine possible : non
+Son prompt :
+Lis les offres d'emploi que [nom de l'entreprise] publie en ce moment : sa page carrière, puis [tes jobboards].
+Pour chaque offre, note dans un tableau : le poste, la ville, la date de publication, depuis combien de temps elle est en ligne, si elle a été republiée, et à qui le poste est rattaché, avec la phrase de l'offre qui le dit.
+Puis dis-moi en cinq lignes ce que ces offres racontent : les postes qui reviennent, ceux qui semblent durs à pourvoir, l'urgence, ce qui peut bloquer (salaire, lieu, profil rare).
+Termine par trois angles pour mon appel, chacun appuyé sur une offre précise.
+Règles : tu cites l'offre. Tu ne supposes rien qu'elle ne dise pas.
+
+AGENT 03 : Les signaux d'achat
+Quand le lancer : chaque lundi, sur ta liste d'entreprises
+Ce qu'il fait : Cherche les signes qu'une entreprise va bientôt recruter.
+Ce qu'il a le droit de lire : Fichier, Web, Offres
+Ce qu'il rend : La liste des signaux datés, avec les entreprises à appeler cette semaine.
+Routine possible : oui
+Son prompt :
+Voici les entreprises que je surveille : [colle la liste, ou donne le nom de ton fichier].
+Pour chacune, cherche sur le web et sur sa page carrière les signaux des trois derniers mois : levée de fonds, rachat, ouverture de site ou d'agence, gros contrat, nomination d'un dirigeant, offres publiées ou republiées, départs annoncés.
+Rends-moi un tableau : entreprise, signal, date, source, ce que ça peut vouloir dire pour un recrutement.
+Puis classe les entreprises : 1 = à appeler cette semaine, 2 = à surveiller, 3 = rien de neuf. Donne la raison en une phrase.
+Règles : un signal sans date ni source ne compte pas. Tu n'inventes rien.
+
+AGENT 04 : Le bon interlocuteur
+Quand le lancer : avant un premier contact
+Ce qu'il fait : Te dit à quelle fonction t'adresser dans l'entreprise, et pourquoi.
+Ce qu'il a le droit de lire : Offres, Web
+Ce qu'il rend : Les deux fonctions à joindre, dans l'ordre, avec la raison.
+Routine possible : non
+Son prompt :
+Je veux joindre la bonne personne chez [nom de l'entreprise] au sujet de ce poste : [colle l'offre, ou son lien].
+1. Trouve le service ou l'équipe du poste, et la phrase de l'offre qui l'indique (« rattaché à », « au sein de »).
+2. Donne la fonction du responsable direct le plus probable : celui qui a le trou dans son équipe. Puis la fonction à joindre en second : DRH, directeur de site ou dirigeant.
+3. Tiens compte de la taille : dans une petite entreprise, c'est souvent le dirigeant. Dans un groupe, vise le site ou la filiale de l'offre, pas le siège.
+Rends-moi les deux fonctions, dans l'ordre, avec la raison en une phrase.
+Règles : tu donnes des fonctions, jamais un nom ni une adresse devinés. C'est moi qui trouve la personne.
+
+AGENT 05 : L'accroche d'appel
+Quand le lancer : juste avant de composer le numéro
+Ce qu'il fait : Écrit les premières phrases de ton appel, et le message à laisser si tu tombes sur le répondeur.
+Ce qu'il a le droit de lire : Ce que tu colles
+Ce qu'il rend : Trois accroches de vingt secondes, à dire à voix haute, et un message de répondeur.
+Routine possible : non
+Son prompt :
+Je vais appeler [fonction] chez [nom de l'entreprise].
+Voici ce que je sais : [colle la fiche prospect, une offre ou une actualité].
+Écris trois accroches différentes, de vingt secondes chacune, à dire à voix haute :
+1. une qui part d'une offre en ligne ;
+2. une qui part d'une actualité de l'entreprise ;
+3. une qui part d'un candidat que je peux présenter : [trois lignes sur ton candidat, sans son nom].
+Chaque accroche : qui je suis en une phrase, pourquoi j'appelle maintenant, une question ouverte pour finir.
+Ajoute le message à laisser sur répondeur : vingt secondes, la raison de mon appel, mon numéro dit deux fois.
+Règles : phrases courtes, faites pour l'oral, sans jargon. Aucun fait que je ne t'ai pas donné.
+
+AGENT 06 : Les objections
+Quand le lancer : avant une série d'appels
+Ce qu'il fait : Prépare tes réponses aux objections que ce prospect risque de te faire.
+Ce qu'il a le droit de lire : Comptes rendus
+Ce qu'il rend : Un tableau : l'objection, ta réponse courte, ta question de relance.
+Routine possible : non
+Son prompt :
+Je vais appeler [nom de l'entreprise] pour lui proposer mes services de recrutement sur [type de postes].
+1. Relis mes comptes rendus d'appels et de rendez-vous des trois derniers mois, dans mon dossier [dossier des comptes rendus], et relève les objections que j'ai déjà entendues.
+2. Ajoute les objections classiques : « on recrute en interne », « on travaille déjà avec des cabinets », « c'est trop cher », « envoyez-moi un mail », « pas de besoin en ce moment ».
+Pour chacune, écris : l'objection, une réponse de deux phrases au plus, une question pour relancer l'échange.
+Classe-les de la plus fréquente à la plus rare, et signale celles qui viennent de mes comptes rendus.
+Règles : des réponses honnêtes, sans pression. Aucun chiffre sur mon cabinet que je ne t'ai pas donné.
+
+AGENT 07 : Les questions de découverte
+Quand le lancer : avant un appel ou un rendez-vous de découverte
+Ce qu'il fait : Prépare les questions qui font parler ton prospect de son vrai besoin.
+Ce qu'il a le droit de lire : Ce que tu colles, Offres
+Ce qu'il rend : Huit questions ouvertes, classées, avec ce que chaque réponse t'apprendra.
+Routine possible : non
+Son prompt :
+Prépare mes questions de découverte pour un échange avec [fonction] de [nom de l'entreprise], au sujet de [poste ou type de postes].
+Ce que je sais déjà : [colle la fiche prospect ou l'offre].
+Écris huit questions ouvertes, en quatre parties :
+1. le contexte : pourquoi ce poste, pourquoi maintenant ;
+2. le besoin : ce qui fera la différence chez le bon candidat ;
+3. le process : qui décide, combien d'étapes, quel délai ;
+4. les essais passés : ce qui a déjà été tenté, et pourquoi ça n'a pas marché.
+Sous chaque question, dis en une ligne ce que la réponse m'apprendra.
+Règles : pas de question à laquelle l'offre répond déjà.
+
+AGENT 08 : L'historique du compte
+Quand le lancer : avant de rappeler un client ou un ancien prospect
+Ce qu'il fait : Te résume tout ce qui s'est passé avec une entreprise avant que tu la rappelles.
+Ce qu'il a le droit de lire : Mails, Agenda, Comptes rendus
+Ce qu'il rend : Une chronologie de dix lignes, où en est la relation, ce qui reste promis.
+Routine possible : non
+Son prompt :
+Je vais rappeler [nom de l'entreprise]. Résume-moi tout notre historique.
+Cherche dans ma messagerie, dans mon agenda et dans mon dossier [dossier des comptes rendus] tout ce qui la concerne : mails, rendez-vous, propositions, missions, candidats présentés.
+Rends-moi :
+1. une chronologie de dix lignes au plus, avec les dates ;
+2. où en est la relation aujourd'hui, en une phrase ;
+3. ce que j'ai promis et pas encore fait, et ce qu'eux m'ont promis ;
+4. ce qu'il ne faut pas oublier pendant l'appel : un sujet sensible, une personne partie, un non passé.
+Règles : chaque ligne cite sa source (mail, rendez-vous ou document) et sa date. Tu n'inventes rien.
+
+AGENT 09 : La liste d'appels du jour
+Quand le lancer : chaque matin
+Ce qu'il fait : Choisit dans ton fichier les dix prospects à appeler aujourd'hui.
+Ce qu'il a le droit de lire : Fichier, Agenda, Mails
+Ce qu'il rend : Les dix appels du jour, dans l'ordre, avec la raison et la première phrase de chacun.
+Routine possible : oui
+Son prompt :
+Choisis les dix prospects que je dois appeler aujourd'hui.
+1. Lis mon fichier de prospection [nom du fichier] : entreprise, contact, statut, dernier échange, prochaine action.
+2. Regarde mon agenda du jour pour voir combien de temps j'ai pour appeler.
+3. Cherche dans ma messagerie les réponses reçues depuis hier.
+Passe d'abord : les relances prévues aujourd'hui ou en retard, les réponses reçues, les entreprises qui viennent de publier une offre, les clients sans nouvelles depuis longtemps.
+Rends-moi une liste numérotée : entreprise, contact (fonction), pourquoi l'appeler aujourd'hui, la première phrase de mon appel.
+Règles : tu ne modifies pas mon fichier. À la fin, propose-moi les mises à jour : je les valide.
+
+AGENT 10 : Le candidat à présenter
+Quand le lancer : quand tu as un bon candidat disponible
+Ce qu'il fait : Transforme un bon candidat en raison d'appeler dix prospects.
+Ce qu'il a le droit de lire : Comptes rendus, Fichier, Offres
+Ce qu'il rend : Sa présentation anonyme en quatre lignes et les dix entreprises à qui la proposer.
+Routine possible : non
+Son prompt :
+J'ai un candidat que je peux présenter à des entreprises. Voici mon compte rendu : [colle-le, ou donne le nom du document].
+1. Écris sa présentation anonyme en quatre lignes : son métier, son expérience, ce qui le distingue, ce qu'il cherche (lieu, type de poste). Aucun nom, aucun employeur reconnaissable.
+2. Lis mon fichier de prospection [nom du fichier] et cherche les offres en ligne dans [ta zone] : choisis les dix entreprises à qui il pourrait le plus servir, avec la raison en une phrase.
+3. Pour chacune, écris la phrase d'accroche de mon appel.
+Règles : je ne présente un candidat qu'avec son accord. Rien ne doit permettre de le reconnaître.
+
+FAMILLE 2 : RÉSUMER TES RENDEZ-VOUS CLIENTS
+
+AGENT 11 : La veille du rendez-vous
+Quand le lancer : la veille de chaque rendez-vous client
+Ce qu'il fait : Prépare ton rendez-vous : qui tu vois, où en est la relation, ce que tu veux obtenir.
+Ce qu'il a le droit de lire : Agenda, Mails, Comptes rendus, Web
+Ce qu'il rend : Une page pour préparer le rendez-vous, avec tes objectifs et tes questions.
+Routine possible : oui
+Son prompt :
+Prépare mon rendez-vous avec [nom de l'entreprise] du [date].
+1. Retrouve-le dans mon agenda : les participants, l'heure, le lieu ou le lien.
+2. Cherche dans ma messagerie et dans mon dossier [dossier des comptes rendus] nos derniers échanges et le dernier compte rendu.
+3. Cherche sur le web les actualités de l'entreprise des trois derniers mois.
+Rends-moi une page : qui je vois (fonctions), où on en est, ce qui a changé depuis notre dernier échange, trois objectifs pour ce rendez-vous, cinq questions à poser, les documents à préparer.
+Règles : chaque fait cite sa source. Tu n'inventes rien.
+
+AGENT 12 : Le compte rendu de rendez-vous
+Quand le lancer : juste après le rendez-vous
+Ce qu'il fait : Transforme tes notes ou la transcription en compte rendu clair.
+Ce qu'il a le droit de lire : Comptes rendus
+Ce qu'il rend : Un compte rendu d'une page, rangé dans ton dossier.
+Routine possible : non
+Son prompt :
+Voici mes notes (ou la transcription) de mon rendez-vous avec [nom de l'entreprise] du [date] : [colle le texte, ou donne le nom du document].
+Écris le compte rendu, sous six titres : Participants (fonctions), Contexte, Le besoin, Le process de recrutement, Ce qui a été décidé, Prochaines étapes (qui, quoi, quand).
+Garde les chiffres exacts : salaire, nombre de postes, dates. Ce qui n'a pas été abordé s'écrit « non abordé ».
+Enregistre-le dans mon dossier [dossier des comptes rendus], sous le nom « CR [entreprise] [date] », puis montre-le-moi.
+Règles : tu n'ajoutes rien qui n'a pas été dit. Tu signales les passages que tu n'as pas compris.
+
+AGENT 13 : Le brief de poste
+Quand le lancer : après un rendez-vous de prise de besoin
+Ce qu'il fait : Tire du rendez-vous le brief du poste à pourvoir, prêt pour ta recherche.
+Ce qu'il a le droit de lire : Comptes rendus
+Ce qu'il rend : Le brief du poste, avec les questions encore ouvertes pour le client.
+Routine possible : non
+Son prompt :
+Voici le compte rendu de mon rendez-vous avec [nom de l'entreprise] : [colle-le, ou donne le nom du document].
+Écris le brief du poste de [intitulé] :
+- l'entreprise et l'équipe, en trois lignes ;
+- les missions principales ;
+- les critères impératifs, puis les critères souhaités ;
+- la rémunération, le lieu, le télétravail, la date de prise de poste ;
+- le process : étapes, interlocuteurs, délais ;
+- les arguments pour attirer les candidats ;
+- les questions encore ouvertes, à poser au client.
+Règles : ce qui n'a pas été dit va dans les questions ouvertes. Tu n'inventes ni salaire ni critère.
+
+AGENT 14 : Le mail récapitulatif
+Quand le lancer : le jour du rendez-vous
+Ce qu'il fait : Écrit le mail qui récapitule le rendez-vous et fixe la suite.
+Ce qu'il a le droit de lire : Comptes rendus, Mails
+Ce qu'il rend : Un brouillon de mail au client, dans ta messagerie.
+Routine possible : non
+Son prompt :
+Écris le mail de récapitulatif de mon rendez-vous avec [fonction] de [nom de l'entreprise], à partir de ce compte rendu : [colle-le, ou donne le nom du document].
+Le mail : un merci d'une ligne, ce que j'ai compris du besoin en trois points, ce que je vais faire et pour quand, ce que j'attends de lui, la date de notre prochain point.
+Huit lignes au plus, avec mon ton habituel.
+Prépare-le en brouillon dans ma messagerie, en réponse à notre dernier fil s'il existe. N'envoie rien.
+Règles : aucun engagement que je n'ai pas pris pendant le rendez-vous.
+
+AGENT 15 : Les engagements
+Quand le lancer : après chaque rendez-vous
+Ce qu'il fait : Liste ce que chacun a promis pendant le rendez-vous, avec les dates.
+Ce qu'il a le droit de lire : Comptes rendus, Agenda
+Ce qu'il rend : La liste des engagements (qui, quoi, pour quand) et les rappels à poser.
+Routine possible : non
+Son prompt :
+Relis ce compte rendu (ou cette transcription) : [colle le texte, ou donne le nom du document].
+Liste tous les engagements pris, par moi et par mon interlocuteur : qui, quoi, pour quand, avec la phrase qui le montre.
+Pour ceux qui n'ont pas de date, propose-en une.
+Puis propose-moi les rappels à poser dans mon agenda pour mes propres engagements. Ne les crée qu'après mon accord.
+Règles : un engagement flou (« on se rappelle ») est signalé comme flou.
+
+AGENT 16 : Les signaux faibles
+Quand le lancer : après un rendez-vous important
+Ce qu'il fait : Relève ce qui n'a pas été dit franchement pendant le rendez-vous.
+Ce qu'il a le droit de lire : Comptes rendus
+Ce qu'il rend : Cinq points d'attention, et la question qui lève chacun.
+Routine possible : non
+Son prompt :
+Relis la transcription (ou mes notes) de mon rendez-vous avec [nom de l'entreprise] : [colle le texte, ou donne le nom du document].
+Relève ce qui n'a pas été dit franchement : hésitations, autres cabinets en lice, budget flou, décideur absent, urgence plus ou moins réelle, désaccord entre deux interlocuteurs.
+Pour chaque point : la phrase qui te le fait penser, ce que ça peut vouloir dire, la question à poser au prochain échange pour en avoir le cœur net.
+Cinq points au plus, du plus important au moins important.
+Règles : tu t'appuies sur des phrases dites. Pas de procès d'intention.
+
+AGENT 17 : La proposition commerciale
+Quand le lancer : quand un client te demande une proposition
+Ce qu'il fait : Prépare ta proposition à partir du rendez-vous et de tes propositions précédentes.
+Ce qu'il a le droit de lire : Comptes rendus
+Ce qu'il rend : Un brouillon de proposition, rangé dans ton dossier.
+Routine possible : non
+Son prompt :
+Prépare ma proposition commerciale pour [nom de l'entreprise], poste de [intitulé].
+1. Lis le compte rendu du rendez-vous : [colle-le, ou donne le nom du document].
+2. Lis mes deux dernières propositions dans mon dossier [dossier des propositions] : garde leur structure, leur ton et mes conditions.
+Écris la proposition : le contexte, ma compréhension du besoin, ma méthode de recherche, le calendrier, mes garanties, mes conditions.
+Enregistre-la en brouillon dans mon dossier [dossier des propositions] et montre-la-moi. N'envoie rien.
+Règles : les conditions et les honoraires viennent de mes propositions, jamais de toi. S'il en manque, écris [à compléter].
+
+AGENT 18 : La fiche client
+Quand le lancer : après chaque échange important avec un client
+Ce qu'il fait : Tient à jour la fiche de chaque client.
+Ce qu'il a le droit de lire : Comptes rendus, Mails
+Ce qu'il rend : La fiche du client mise à jour, avec ce qui a changé.
+Routine possible : non
+Son prompt :
+Mets à jour la fiche client de [nom de l'entreprise] dans mon dossier [dossier des fiches clients]. Si elle n'existe pas, crée-la.
+Sources : le compte rendu de mon dernier rendez-vous [colle-le, ou donne le nom du document] et mes mails récents avec l'entreprise.
+La fiche a sept rubriques : l'entreprise, les interlocuteurs (fonction et rôle dans les recrutements), les postes recrutés avec moi, leur process de recrutement, ce qu'ils aiment et ce qu'ils n'aiment pas, l'historique, les prochaines étapes.
+Montre-moi ce que tu changes avant d'enregistrer.
+Règles : pas de donnée personnelle inutile sur les interlocuteurs. Tu n'inventes rien.
+
+AGENT 19 : Le coach de rendez-vous
+Quand le lancer : après un rendez-vous enregistré, avec l'accord de ton interlocuteur
+Ce qu'il fait : Relit ta façon de mener le rendez-vous et te donne trois conseils.
+Ce qu'il a le droit de lire : Comptes rendus
+Ce qu'il rend : Ta grille du rendez-vous en cinq points, et trois conseils pour le prochain.
+Routine possible : non
+Son prompt :
+Voici la transcription de mon rendez-vous avec un client : [colle le texte, ou donne le nom du document].
+Évalue ma façon de le mener sur cinq points, chacun avec une phrase de la transcription comme preuve :
+1. le temps de parole : qui a parlé le plus ;
+2. mes questions : ouvertes ou fermées, et combien ;
+3. le besoin : est-ce que je l'ai creusé ou est-ce que je suis passé vite ;
+4. les objections : comment je les ai traitées ;
+5. la fin : est-ce qu'une prochaine étape datée a été fixée.
+Termine par trois conseils concrets pour mon prochain rendez-vous.
+Règles : franc et précis, sans flatterie.
+
+AGENT 20 : La synthèse de la semaine
+Quand le lancer : le vendredi
+Ce qu'il fait : Résume tous tes rendez-vous clients de la semaine sur une page.
+Ce qu'il a le droit de lire : Agenda, Comptes rendus
+Ce qu'il rend : Une page : les besoins détectés, les opportunités, les comptes rendus qui manquent.
+Routine possible : oui
+Son prompt :
+Fais la synthèse de mes rendez-vous clients de la semaine.
+1. Liste mes rendez-vous clients et prospects de lundi à vendredi dans mon agenda.
+2. Pour chacun, retrouve le compte rendu dans mon dossier [dossier des comptes rendus].
+Rends-moi une page : un tableau (entreprise, objet, besoin détecté, prochaine étape, date), puis les trois opportunités les plus avancées, puis les rendez-vous sans compte rendu.
+Règles : tu n'inventes rien sur un rendez-vous sans compte rendu : tu le marques « sans compte rendu ».
+
+FAMILLE 3 : RELANCER TES PROSPECTS ET TES CLIENTS
+
+AGENT 21 : Les relances dues
+Quand le lancer : chaque matin
+Ce qu'il fait : Trouve les prospects et les clients qui attendent une relance.
+Ce qu'il a le droit de lire : Mails, Fichier
+Ce qu'il rend : La liste des relances du jour, par priorité, avec le canal conseillé.
+Routine possible : oui
+Son prompt :
+Trouve qui je dois relancer aujourd'hui.
+1. Cherche dans ma messagerie les mails envoyés depuis trente jours à des prospects et à des clients, restés sans réponse depuis plus de [5] jours ouvrés.
+2. Cherche les rappels promis : « je reviens vers vous », « rappelez-moi en [mois] », « on en reparle après ».
+3. Regarde dans mon fichier de prospection [nom du fichier] les relances prévues aujourd'hui ou en retard.
+Rends-moi une liste par priorité : entreprise, contact (fonction), dernier échange (date et objet), raison de relancer, canal conseillé (mail, appel, LinkedIn).
+Règles : tu ne relances personne toi-même. Tu laisses de côté les candidats, les fournisseurs et les newsletters.
+
+AGENT 22 : Le suivi après appel
+Quand le lancer : le jour de l'appel
+Ce qu'il fait : Écrit le mail qui suit un premier appel, pendant que l'échange est frais.
+Ce qu'il a le droit de lire : Ce que tu colles, Mails
+Ce qu'il rend : Un brouillon de mail de suivi, dans ta messagerie.
+Routine possible : non
+Son prompt :
+Je viens d'avoir [fonction] de [nom de l'entreprise] au téléphone. Voici ce qu'on s'est dit : [trois lignes, ou colle tes notes].
+Écris le mail de suivi : merci pour l'échange, ce que j'ai retenu de son besoin, la prochaine étape que je propose, une date.
+Six lignes au plus, avec un objet court qui reprend le sujet de l'appel.
+Prépare-le en brouillon dans ma messagerie, adressé à [son adresse]. N'envoie rien.
+Règles : rien qui n'a pas été dit pendant l'appel.
+
+AGENT 23 : La relance sans réponse
+Quand le lancer : quand un prospect ne répond pas
+Ce qu'il fait : Écrit une relance courte qui apporte un élément nouveau.
+Ce qu'il a le droit de lire : Mails, Offres, Web
+Ce qu'il rend : Un brouillon de relance, différent de tes messages précédents.
+Routine possible : non
+Son prompt :
+[Nom de l'entreprise] n'a pas répondu à mon dernier mail.
+1. Retrouve notre fil dans ma messagerie et relis ce que j'ai déjà envoyé.
+2. Cherche un élément nouveau depuis : une offre publiée ou republiée, une actualité, ou ce candidat que je peux présenter : [trois lignes sur ton candidat, si tu en as un].
+Écris une relance de quatre lignes au plus, qui ne répète pas mes messages précédents, part de cet élément nouveau et finit par une question à laquelle on répond en une ligne.
+Prépare-la en brouillon dans ma messagerie, dans le même fil. N'envoie rien.
+Règles : pas de « je me permets de vous relancer », pas de reproche. Si tu ne trouves rien de nouveau, dis-le-moi au lieu d'écrire.
+
+AGENT 24 : La relance après proposition
+Quand le lancer : quand une proposition reste sans réponse
+Ce qu'il fait : Relance une proposition envoyée et restée sans réponse.
+Ce qu'il a le droit de lire : Mails, Comptes rendus
+Ce qu'il rend : Un brouillon de relance, dans le fil de la proposition.
+Routine possible : non
+Son prompt :
+J'ai envoyé une proposition à [nom de l'entreprise] le [date], sans réponse depuis.
+1. Retrouve dans ma messagerie le mail de la proposition et les échanges qui ont suivi.
+2. Relis le compte rendu du rendez-vous qui l'a précédée, dans mon dossier [dossier des comptes rendus].
+Écris une relance de cinq lignes au plus : le besoin tel que le client l'a dit, une question simple (la proposition y répond-elle ? qu'est-ce qui manque pour avancer ?) et une option pour l'aider à décider : [par exemple, un point de quinze minutes].
+Prépare-la en brouillon dans ma messagerie, dans le même fil. N'envoie rien.
+Règles : aucune remise ni condition nouvelle que je ne t'ai pas donnée.
+
+AGENT 25 : L'offre toujours en ligne
+Quand le lancer : chaque semaine
+Ce qu'il fait : Repère les offres de tes prospects qui restent en ligne, et prépare le message qui propose ton aide.
+Ce qu'il a le droit de lire : Fichier, Offres, Mails
+Ce qu'il rend : Les offres toujours en ligne chez tes prospects, et un brouillon par entreprise.
+Routine possible : oui
+Son prompt :
+Voici les entreprises que j'ai déjà contactées : [colle la liste, ou donne le nom de ton fichier].
+1. Pour chacune, cherche ses offres en ligne : sa page carrière, puis [tes jobboards].
+2. Garde les offres en ligne depuis plus de [30] jours, ou republiées.
+3. Retrouve dans ma messagerie mon dernier échange avec l'entreprise.
+Pour chaque offre retenue, écris un mail de quatre lignes : le poste toujours ouvert, ce que je peux apporter (ma façon de chercher, un candidat si j'en ai un), une question simple.
+Prépare chaque mail en brouillon dans ma messagerie. N'envoie rien.
+Règles : tu cites l'offre et sa date de publication. Si tu ne trouves pas la date, tu le dis.
+
+AGENT 26 : Le message LinkedIn
+Quand le lancer : quand le mail ne passe pas
+Ce qu'il fait : Écrit un message LinkedIn court pour reprendre contact.
+Ce qu'il a le droit de lire : Mails, Web, Offres
+Ce qu'il rend : Trois versions de moins de 300 caractères, que tu envoies toi-même.
+Routine possible : non
+Son prompt :
+Je veux reprendre contact sur LinkedIn avec [fonction] de [nom de l'entreprise].
+Retrouve dans ma messagerie ce qui s'est passé jusqu'ici, ou pars de ce résumé : [une ligne].
+Écris trois versions d'un message de moins de 300 caractères : une qui part d'une actualité de l'entreprise, une qui part d'une offre en ligne, une qui part de notre dernier échange.
+Chaque version finit par une question, sans lien ni pièce jointe.
+Règles : tu écris, je copie et j'envoie moi-même. Tu n'ouvres pas LinkedIn.
+
+AGENT 27 : Le bon prétexte
+Quand le lancer : chaque semaine, sur tes prospects froids
+Ce qu'il fait : Trouve une raison utile de reprendre contact avec chaque prospect froid.
+Ce qu'il a le droit de lire : Fichier, Web, Offres
+Ce qu'il rend : Un prétexte daté et les deux premières phrases de ton message, pour chaque prospect.
+Routine possible : oui
+Son prompt :
+Voici mes prospects sans échange depuis plus de [trois mois] : [colle la liste, ou donne le nom de ton fichier].
+Pour chacun, cherche un bon prétexte de reprise de contact, daté de moins de trente jours : une actualité, une nomination, une ouverture de site, une offre publiée, un salon où il sera.
+Rends-moi un tableau : entreprise, prétexte, date, source, les deux premières phrases de mon message.
+Mets en bas les entreprises sans prétexte, avec « rien de récent ».
+Règles : un prétexte sans source ne compte pas. Pas de félicitations creuses.
+
+AGENT 28 : Le réveil des anciens clients
+Quand le lancer : une fois par mois
+Ce qu'il fait : Repère tes clients sans mission depuis six mois, et prépare de quoi les recontacter.
+Ce qu'il a le droit de lire : Mails, Comptes rendus, Offres, Web
+Ce qu'il rend : La liste des anciens clients à recontacter, et un brouillon pour chacun.
+Routine possible : oui
+Son prompt :
+Trouve mes anciens clients à recontacter.
+1. Cherche dans ma messagerie et dans mon dossier [dossier des missions] les entreprises pour qui j'ai fait une mission, et la date de notre dernier échange.
+2. Garde celles sans échange depuis plus de [six mois].
+3. Pour chacune, cherche ses offres en ligne et ses actualités récentes.
+Rends-moi un tableau : entreprise, dernière mission, dernier échange, ce qui a bougé chez eux. Puis, pour chacune, un mail de quatre lignes qui rappelle notre dernière mission et part de ce qui a bougé.
+Prépare les mails en brouillon dans ma messagerie. N'envoie rien.
+Règles : tu n'inventes ni mission ni résultat.
+
+AGENT 29 : Le suivi après placement
+Quand le lancer : le jour d'un placement
+Ce qu'il fait : Prépare le suivi d'un candidat placé, et l'occasion de parler des besoins suivants.
+Ce qu'il a le droit de lire : Ce que tu colles, Agenda
+Ce qu'il rend : Trois points de suivi datés, avec un message au client et un au candidat pour chacun.
+Routine possible : non
+Son prompt :
+J'ai placé [prénom du candidat] chez [nom de l'entreprise], au poste de [intitulé], avec une prise de poste le [date] et une période d'essai de [durée].
+1. Propose-moi trois points de suivi : deux semaines après la prise de poste, avant la fin de la période d'essai, six mois après.
+2. Pour chaque point, écris un message court au client et un au candidat. Au deuxième point, le message au client demande aussi s'il a d'autres besoins.
+3. Propose les rappels à poser dans mon agenda. Ne les crée qu'après mon accord.
+Rends-moi les messages ici : je les enverrai moi-même, aux bonnes dates.
+Règles : rien sur le salaire ni sur le contrat dans les messages.
+
+AGENT 30 : La demande de recommandation
+Quand le lancer : à la fin d'une mission réussie
+Ce qu'il fait : Écrit la demande de recommandation ou de mise en relation à un client satisfait.
+Ce qu'il a le droit de lire : Ce que tu colles, Mails
+Ce qu'il rend : Un brouillon de demande, dans ton dernier fil avec lui.
+Routine possible : non
+Son prompt :
+[Fonction] de [nom de l'entreprise] est satisfait de la mission que je viens de terminer : [le poste pourvu, et ce qu'il en a dit, mot pour mot si possible].
+Écris un mail de cinq lignes qui :
+1. le remercie, avec un détail précis de la mission ;
+2. lui demande s'il accepterait de me recommander, par une recommandation LinkedIn ou une phrase que je pourrais citer ;
+3. lui demande s'il connaît un dirigeant ou un responsable qui recrute en ce moment, à qui il pourrait me présenter.
+Prépare-le en brouillon dans ma messagerie, dans notre dernier fil. N'envoie rien.
+Règles : une demande simple, sans insistance. Il doit pouvoir dire non facilement.
+
+FAMILLE 4 : ANALYSER TA PROSPECTION
+
+AGENT 31 : Le bilan de la semaine
+Quand le lancer : le vendredi
+Ce qu'il fait : Compte ce que tu as fait cette semaine et le compare à tes objectifs.
+Ce qu'il a le droit de lire : Agenda, Mails, Fichier
+Ce qu'il rend : Le tableau de ta semaine, trois constats et une action pour la suivante.
+Routine possible : oui
+Son prompt :
+Fais le bilan de ma semaine de prospection.
+1. Compte dans mon agenda les rendez-vous clients et prospects de la semaine.
+2. Compte dans ma messagerie les mails de prospection envoyés et les réponses reçues.
+3. Lis mon fichier de prospection [nom du fichier] : appels notés, nouveaux contacts, propositions envoyées.
+Rends-moi un tableau : ce que j'ai fait, mes objectifs [tes objectifs de la semaine], l'écart.
+Puis trois constats, chacun appuyé sur un chiffre du tableau, et une action pour la semaine prochaine.
+Règles : un chiffre que tu ne peux pas compter s'écrit « non mesuré ». Tu ne l'estimes pas.
+
+AGENT 32 : Le taux de réponse
+Quand le lancer : une fois par mois
+Ce qu'il fait : Mesure qui te répond, et à quel message.
+Ce qu'il a le droit de lire : Mails
+Ce qu'il rend : Les taux de réponse par type de message, par secteur et par fonction.
+Routine possible : oui
+Son prompt :
+Mesure le taux de réponse de ma prospection par mail sur les [deux] derniers mois.
+1. Cherche dans ma messagerie mes mails de prospection envoyés : premiers contacts et relances.
+2. Pour chacun, regarde s'il a reçu une réponse, et laquelle : intéressé, pas maintenant, non, renvoi vers quelqu'un d'autre.
+Rends-moi trois tableaux : le taux de réponse par type de message (premier contact, relance 1, relance 2), par secteur, et par fonction du destinataire.
+Puis les trois enseignements les plus nets, avec le nombre de mails derrière chacun.
+Règles : sous [20] mails, tu écris que l'échantillon est trop petit pour conclure.
+
+AGENT 33 : Les messages qui marchent
+Quand le lancer : une fois par mois
+Ce qu'il fait : Compare tes mails qui ont eu une réponse à ceux qui n'en ont pas eu.
+Ce qu'il a le droit de lire : Mails, Ce que tu colles
+Ce qu'il rend : Cinq règles tirées de tes propres mails, et ton mail type réécrit.
+Routine possible : non
+Son prompt :
+Compare mes mails de prospection des [trois] derniers mois qui ont reçu une réponse positive à ceux restés sans réponse. Cherche-les dans ma messagerie.
+Compare : l'objet, la longueur, la première phrase, la raison donnée pour écrire, la présence d'un candidat, la question de fin, le jour et l'heure d'envoi.
+Rends-moi cinq règles tirées de mes propres mails, chacune avec un exemple de chaque côté.
+Puis réécris mon mail type selon ces règles : [colle ton mail type].
+Règles : tu t'appuies sur mes mails, pas sur des conseils généraux. Tu dis combien de mails tu as comparés.
+
+AGENT 34 : Les objections du mois
+Quand le lancer : une fois par mois
+Ce qu'il fait : Classe les objections entendues ce mois-ci, et les réponses qui ont marché.
+Ce qu'il a le droit de lire : Comptes rendus, Mails
+Ce qu'il rend : Les objections classées par fréquence, avec ta meilleure réponse à chacune.
+Routine possible : oui
+Son prompt :
+Relis mes comptes rendus d'appels et de rendez-vous du mois, dans mon dossier [dossier des comptes rendus], et les réponses négatives reçues dans ma messagerie.
+Relève chaque objection : le motif, l'entreprise, la date.
+Rends-moi :
+1. les objections classées de la plus fréquente à la plus rare, avec leur nombre ;
+2. pour chacune, la réponse qui a le mieux marché, si un compte rendu le montre ;
+3. celles qui reviennent souvent et pour lesquelles je n'ai pas encore de bonne réponse.
+Règles : tu cites les comptes rendus. Tu ne comptes pas deux fois la même objection d'une même entreprise.
+
+AGENT 35 : Le portefeuille de prospects
+Quand le lancer : une fois par mois
+Ce qu'il fait : Classe tes prospects en chauds, tièdes et froids, et te dit quoi faire avec chacun.
+Ce qu'il a le droit de lire : Fichier, Mails, Agenda
+Ce qu'il rend : Tes prospects classés, avec la prochaine action et sa date.
+Routine possible : oui
+Son prompt :
+Classe mes prospects. Lis mon fichier de prospection [nom du fichier], puis vérifie dans ma messagerie et mon agenda le dernier échange avec chacun.
+Chaud : un rendez-vous ou une réponse positive depuis moins d'un mois, ou un besoin dit.
+Tiède : un échange depuis moins de trois mois, sans besoin dit.
+Froid : rien depuis plus de trois mois.
+Rends-moi un tableau par catégorie : entreprise, contact (fonction), dernier échange (date et objet), prochaine action, date conseillée.
+Termine par les prospects dont la catégorie dans mon fichier n'est plus la bonne.
+Règles : tu ne modifies pas mon fichier. Tu me proposes les changements.
+
+AGENT 36 : Les affaires en cours
+Quand le lancer : le lundi matin
+Ce qu'il fait : Fait le point sur tes propositions et tes besoins en cours, et te dit lesquels pousser.
+Ce qu'il a le droit de lire : Fichier, Mails, Comptes rendus
+Ce qu'il rend : Le point sur chaque affaire, et les trois à pousser cette semaine.
+Routine possible : oui
+Son prompt :
+Fais le point sur mes affaires en cours : les propositions envoyées et les besoins dits par des clients ou des prospects.
+Sources : mon fichier de prospection [nom du fichier], mes mails des deux derniers mois, mes comptes rendus dans mon dossier [dossier des comptes rendus].
+Pour chaque affaire : entreprise, poste, date de la proposition, montant s'il est écrit dans un document, dernier échange, prochaine étape, ce qui pourrait la faire échouer.
+Puis les trois affaires à pousser cette semaine, avec l'action précise pour chacune.
+Règles : un montant absent des documents reste vide. Tu ne donnes aucune probabilité sans la justifier.
+
+AGENT 37 : Les secteurs qui recrutent
+Quand le lancer : une fois par mois
+Ce qu'il fait : Regarde quels secteurs et quels postes recrutent le plus dans tes métiers et ta zone.
+Ce qu'il a le droit de lire : Offres, Web
+Ce qu'il rend : Le classement des secteurs, des postes et des employeurs qui publient le plus.
+Routine possible : oui
+Son prompt :
+Je recrute des [tes métiers] dans [ta zone].
+Cherche les offres publiées ces trente derniers jours sur [tes jobboards] pour ces métiers et cette zone. Garde les employeurs directs : retire les cabinets, l'intérim et les offres sans nom d'employeur.
+Rends-moi :
+1. les secteurs qui publient le plus, avec le nombre d'offres ;
+2. les intitulés de postes qui reviennent le plus ;
+3. les dix employeurs qui publient le plus, avec le nombre d'offres de chacun ;
+4. où concentrer ma prospection le mois prochain, en trois lignes.
+Règles : tu dis combien d'offres tu as lues, et sur quels sites. Pas de tendance tirée d'un petit nombre.
+
+AGENT 38 : Le client idéal
+Quand le lancer : une fois par trimestre
+Ce qu'il fait : Dessine le portrait de ton meilleur client à partir de tes missions gagnées.
+Ce qu'il a le droit de lire : Comptes rendus, Mails, Fichier
+Ce qu'il rend : Le portrait de ton client idéal, tes critères de choix et les prospects qui les cochent.
+Routine possible : non
+Son prompt :
+Dessine le portrait de mon client idéal.
+1. Liste mes missions gagnées des [douze] derniers mois, à partir de mon dossier [dossier des missions] et de ma messagerie.
+2. Pour chacune, note : le secteur, la taille de l'entreprise, le poste, la fonction de celui qui a signé, comment le contact est né, le délai entre le premier échange et la signature, et s'il y a eu d'autres missions ensuite.
+Rends-moi le portrait en cinq lignes, puis les critères pour choisir mes prochains prospects, puis les entreprises de mon fichier de prospection [nom du fichier] qui en cochent le plus.
+Règles : tu dis sur combien de missions tu t'appuies. Tu n'inventes aucune mission.
+
+AGENT 39 : Les affaires perdues
+Quand le lancer : une fois par trimestre
+Ce qu'il fait : Cherche à quel moment et pourquoi tes affaires se perdent.
+Ce qu'il a le droit de lire : Mails, Comptes rendus
+Ce qu'il rend : Les causes classées par fréquence, et trois changements à faire.
+Routine possible : non
+Son prompt :
+Analyse mes affaires perdues des [six] derniers mois : propositions refusées ou sans suite, prospects qui ont dit non après un rendez-vous.
+Sources : ma messagerie et mes comptes rendus dans mon dossier [dossier des comptes rendus].
+Pour chaque affaire : l'entreprise, l'étape où elle s'est arrêtée (premier appel, rendez-vous, proposition, négociation), la raison donnée, et la raison probable si elle diffère, avec la phrase qui le montre.
+Rends-moi les causes classées par fréquence, puis trois changements à faire dans ma façon de travailler.
+Règles : une raison sans trace écrite s'écrit « raison inconnue ».
+
+AGENT 40 : Le rapport du mois
+Quand le lancer : le dernier jour du mois
+Ce qu'il fait : Résume ton mois de prospection en une page : activité, résultats, leçons, objectifs.
+Ce qu'il a le droit de lire : Agenda, Mails, Comptes rendus, Fichier
+Ce qu'il rend : Ton rapport du mois en une page, rangé dans ton dossier.
+Routine possible : oui
+Son prompt :
+Écris mon rapport de prospection du mois de [mois].
+Sources : mon agenda, ma messagerie, mes comptes rendus dans mon dossier [dossier des comptes rendus] et mon fichier de prospection [nom du fichier].
+Une page, en cinq parties :
+1. l'activité : appels, mails, rendez-vous, propositions, avec les chiffres ;
+2. les résultats : nouvelles missions, missions en cours, affaires perdues ;
+3. ce qui a marché, avec un exemple ;
+4. ce qui n'a pas marché, avec un exemple ;
+5. trois objectifs chiffrés pour le mois prochain.
+Enregistre-le dans mon dossier [dossier des rapports] sous le nom « Rapport prospection [mois] ».
+Règles : un chiffre que tu ne trouves pas s'écrit « non mesuré ».
+
+FAMILLE 5 : ORGANISER TA SEMAINE
+
+AGENT 41 : Le plan de la semaine
+Quand le lancer : le lundi matin
+Ce qu'il fait : Prépare ta semaine : rendez-vous, priorités, relances, créneaux pour prospecter.
+Ce qu'il a le droit de lire : Agenda, Mails, Fichier
+Ce qu'il rend : Ta semaine sur une page, avec les créneaux de prospection à bloquer.
+Routine possible : oui
+Son prompt :
+Prépare ma semaine.
+1. Lis mon agenda de lundi à vendredi.
+2. Cherche dans ma messagerie ce qui attend une réponse ou une action de ma part.
+3. Lis dans mon fichier de prospection [nom du fichier] les relances prévues cette semaine.
+Rends-moi ma semaine sur une page : les rendez-vous de chaque jour, les trois priorités de la semaine, les relances jour par jour, et [trois] créneaux de [1 h 30] pour prospecter, placés dans les trous de mon agenda.
+Propose-moi les créneaux. Ne crée rien dans mon agenda avant mon accord.
+Règles : pas de créneau de prospection après [17 h], ni sur l'heure du déjeuner.
+
+AGENT 42 : Le brief du matin
+Quand le lancer : chaque matin
+Ce qu'il fait : Te prépare chaque matin une page : tes rendez-vous, les mails importants, tes trois priorités.
+Ce qu'il a le droit de lire : Agenda, Mails, Comptes rendus, Fichier
+Ce qu'il rend : Ta journée sur une page.
+Routine possible : oui
+Son prompt :
+Prépare mon brief du jour.
+1. Mes rendez-vous du jour dans mon agenda : pour chacun, qui, l'objet, et une ligne d'historique tirée de ma messagerie ou de mon dossier [dossier des comptes rendus].
+2. Les mails reçus depuis hier qui attendent une réponse de ma part (client, prospect ou candidat), les plus urgents d'abord.
+3. Les relances prévues aujourd'hui dans mon fichier de prospection [nom du fichier].
+Termine par mes trois priorités du jour, en une ligne chacune.
+Une page au plus, sans les newsletters ni les notifications.
+Règles : tu ne réponds à aucun mail. Tu ne déplaces aucun rendez-vous.
+
+AGENT 43 : Le tri des mails
+Quand le lancer : en début et en fin de journée
+Ce qu'il fait : Trie ta boîte de réception et prépare les réponses simples en brouillon.
+Ce qu'il a le droit de lire : Mails
+Ce qu'il rend : Ta boîte triée en quatre groupes, et les brouillons des réponses simples.
+Routine possible : oui
+Son prompt :
+Trie ma boîte de réception depuis [hier 18 h].
+Classe chaque mail dans l'un de quatre groupes : À traiter aujourd'hui (un client, un prospect ou un candidat attend une réponse), Cette semaine, Pour info, Sans intérêt.
+Pour chaque mail à traiter aujourd'hui : qui, quoi, ce qu'il attend de moi, en une ligne.
+Pour les réponses simples (confirmer un rendez-vous, accuser réception, donner une information que tu trouves dans mes mails), prépare un brouillon dans le fil. N'envoie rien.
+Règles : tu ne supprimes rien et tu n'archives rien. Les mails sur des candidats vont dans « À traiter aujourd'hui ».
+
+AGENT 44 : Les promesses en attente
+Quand le lancer : le jeudi
+Ce qu'il fait : Retrouve ce que tu as promis et que tu n'as pas encore fait.
+Ce qu'il a le droit de lire : Mails, Comptes rendus
+Ce qu'il rend : La liste de tes promesses non tenues, les plus en retard d'abord.
+Routine possible : oui
+Son prompt :
+Retrouve ce que j'ai promis et pas encore fait.
+1. Cherche dans les mails que j'ai envoyés depuis [quinze jours] les promesses : « je vous envoie », « je reviens vers vous », « je vous rappelle », « je vous propose des profils ».
+2. Cherche les mêmes engagements dans mes comptes rendus de la période, dans mon dossier [dossier des comptes rendus].
+3. Pour chaque promesse, vérifie dans ma messagerie si elle a été tenue.
+Rends-moi les promesses non tenues : à qui, quoi, promise le, pour quand, les plus en retard d'abord.
+Règles : une promesse dont tu ne sais pas si elle a été tenue est marquée « à vérifier ».
+
+AGENT 45 : Les créneaux de prospection
+Quand le lancer : le vendredi, pour la semaine suivante
+Ce qu'il fait : Trouve et protège dans ton agenda le temps de prospecter.
+Ce qu'il a le droit de lire : Agenda
+Ce qu'il rend : Les créneaux proposés, posés dans ton agenda une fois que tu les as validés.
+Routine possible : non
+Son prompt :
+Trouve dans mon agenda de la semaine prochaine [trois] créneaux de [1 h 30] pour prospecter.
+D'abord le matin, entre [9 h et 11 h 30], puis l'après-midi, entre [14 h et 16 h 30]. Jamais deux créneaux le même jour. Au moins quinze minutes libres avant et après.
+Si la semaine est trop pleine, dis-le et propose ce qui pourrait bouger.
+Montre-moi les créneaux. Après mon accord, crée-les dans mon agenda sous le nom « Prospection », en occupé.
+Règles : tu ne déplaces aucun rendez-vous existant.
+
+AGENT 46 : La prise de rendez-vous
+Quand le lancer : quand on te demande un rendez-vous
+Ce qu'il fait : Propose trois créneaux à ton interlocuteur et prépare le mail.
+Ce qu'il a le droit de lire : Agenda, Mails
+Ce qu'il rend : Trois créneaux et le mail qui les propose, en brouillon.
+Routine possible : non
+Son prompt :
+[Fonction] de [nom de l'entreprise] veut un rendez-vous de [durée], [en visio, chez lui ou au téléphone].
+1. Trouve dans mon agenda trois créneaux libres dans les [dix] prochains jours ouvrés, sur au moins deux jours différents. S'il faut se déplacer, garde le temps du trajet avant et après.
+2. Écris un mail de quatre lignes qui propose ces trois créneaux, et une solution s'il n'est libre à aucun.
+Prépare-le en brouillon dans ma messagerie, dans le fil de sa demande. N'envoie rien.
+Règles : tu ne poses rien dans mon agenda tant qu'il n'a pas répondu.
+
+AGENT 47 : La to-do en vrac
+Quand le lancer : quand tes notes s'entassent
+Ce qu'il fait : Transforme tes notes en vrac en liste de tâches claire.
+Ce qu'il a le droit de lire : Ce que tu colles
+Ce qu'il rend : Tes tâches classées par jour, avec le temps que prend chacune.
+Routine possible : non
+Son prompt :
+Voici mes notes en vrac, dictées ou prises entre deux appels : [colle le texte].
+Transforme-les en liste de tâches. Pour chaque tâche : un verbe d'action, l'entreprise ou la personne concernée, le temps qu'elle prendra (5 minutes, 30 minutes, plus), la date limite si elle est dite.
+Classe-les en trois groupes : aujourd'hui, cette semaine, plus tard.
+Regroupe les tâches de cinq minutes : je les ferai d'un coup.
+Règles : ce que tu ne comprends pas, tu me le signales au lieu de le deviner.
+
+AGENT 48 : Le temps passé
+Quand le lancer : une fois par mois
+Ce qu'il fait : Te montre où passe ton temps, d'après ton agenda.
+Ce qu'il a le droit de lire : Agenda
+Ce qu'il rend : La répartition de ton temps, semaine par semaine, et ce que tu pourrais déplacer.
+Routine possible : oui
+Son prompt :
+Analyse mon agenda du mois dernier.
+Classe chaque événement dans l'un de cinq types : rendez-vous clients, rendez-vous et entretiens candidats, prospection, interne et administratif, autre. Si le type n'est pas clair, mets-le dans « autre » et liste ces événements.
+Rends-moi les heures et la part de chaque type, semaine par semaine, puis trois constats.
+Termine par ce que je pourrais déplacer ou déléguer pour gagner [trois] heures de prospection par semaine.
+Règles : tu ne comptes que ce qui est dans mon agenda, et tu le précises dans le résultat.
+
+AGENT 49 : La revue du vendredi
+Quand le lancer : le vendredi après-midi
+Ce qu'il fait : Fait le point : ce qui a avancé, ce qui bloque, ce qui part sur lundi.
+Ce qu'il a le droit de lire : Agenda, Mails, Fichier, Comptes rendus
+Ce qu'il rend : Le point sur ta semaine et la liste pour lundi matin.
+Routine possible : oui
+Son prompt :
+Fais ma revue de fin de semaine.
+1. Relis mon agenda de la semaine et mes comptes rendus dans mon dossier [dossier des comptes rendus].
+2. Relis mes mails envoyés et reçus de la semaine.
+3. Relis mon fichier de prospection [nom du fichier].
+Rends-moi : ce qui a avancé (trois lignes), ce qui bloque et pourquoi, les mails restés sans réponse de ma part, les relances à faire lundi, et le premier appel à passer lundi matin.
+Une page au plus.
+Règles : tu ne modifies rien. Tu proposes, je décide.
+
+AGENT 50 : La réunion d'équipe
+Quand le lancer : avant la réunion d'équipe, si tu diriges des consultants
+Ce qu'il fait : Prépare la réunion d'équipe à partir du fichier commun de l'équipe.
+Ce qu'il a le droit de lire : Fichier, Comptes rendus
+Ce qu'il rend : L'ordre du jour et le point de chaque consultant.
+Routine possible : oui
+Son prompt :
+Prépare ma réunion d'équipe du [date].
+1. Lis notre fichier de prospection commun [nom du fichier] : pour chaque consultant, les nouveaux contacts, les rendez-vous, les propositions et les missions gagnées depuis la dernière réunion.
+2. Lis les comptes rendus de la semaine dans notre dossier [dossier des comptes rendus].
+Rends-moi :
+1. un tableau par consultant : activité, affaires qui avancent, affaires bloquées ;
+2. les trois sujets à traiter en réunion, avec la question à poser à l'équipe ;
+3. ce qui mérite d'être partagé : un message, un appel ou un rendez-vous qui a bien marché.
+Règles : pas de classement entre consultants. Des faits, pas de jugement.</p></div></div></div><p>Le bouton Copier prend le prompt et, à la suite, le catalogue des 50 agents : Claude a toutes les fiches sous la main, sans aller sur le web. Colle le tout dans une conversation de ton Projet « Mon cabinet », puis réponds à ses questions. Il garde les règles des 50 agents : rien ne part sans toi.</p><a class="haut" href="#sommaire">Retour au sommaire</a></section>
+<section class="part" id="p-depart"><div class="opener"><div class="lab">Par où commencer</div><h2 class="op">5 agents pour ton premier jour</h2></div><p>Le prompt maître commence par ces cinq-là, un par famille. Tu préfères les essayer à la main ? Colle leur prompt dans Claude, sur un vrai dossier de ta semaine : une fois tes connecteurs branchés, les cinq tiennent en une demi-heure.</p><ol class="flux"><li><strong><a href="#agent-01">Agent 01 : La fiche prospect</a></strong>Sur l'entreprise que tu dois appeler aujourd'hui.</li><li><strong><a href="#agent-12">Agent 12 : Le compte rendu de rendez-vous</a></strong>Sur les notes de ton dernier rendez-vous client.</li><li><strong><a href="#agent-21">Agent 21 : Les relances dues</a></strong>Sur ta messagerie : la liste des relances du jour.</li><li><strong><a href="#agent-35">Agent 35 : Le portefeuille de prospects</a></strong>Sur ton fichier de prospection : qui est chaud, qui est froid.</li><li><strong><a href="#agent-42">Agent 42 : Le brief du matin</a></strong>Demain matin, avant d'ouvrir ta boîte.</li></ol><p>Quand un agent te rend le bon résultat à chaque fois, fais-en un skill. Quand le skill tourne bien, fais-en une routine.</p><a class="haut" href="#sommaire">Retour au sommaire</a></section>
+<section class="part" id="p-01"><div class="opener"><div class="gros" aria-hidden="true">01</div><div class="lab">10 agents pour</div><h2 class="op">Préparer tes appels de prospection</h2></div><p>Avant de décrocher, il faut savoir qui appeler, pourquoi maintenant et quoi dire dans les vingt premières secondes. Ces dix agents font la préparation : ils lisent ce que l'entreprise publie et tes échanges passés avec elle, et te rendent de quoi appeler en deux minutes.</p><ol class="ag-index"><li><a href="#agent-01"><span>01</span>La fiche prospect</a></li><li><a href="#agent-02"><span>02</span>Le lecteur d'offres</a></li><li><a href="#agent-03"><span>03</span>Les signaux d'achat</a></li><li><a href="#agent-04"><span>04</span>Le bon interlocuteur</a></li><li><a href="#agent-05"><span>05</span>L'accroche d'appel</a></li><li><a href="#agent-06"><span>06</span>Les objections</a></li><li><a href="#agent-07"><span>07</span>Les questions de découverte</a></li><li><a href="#agent-08"><span>08</span>L'historique du compte</a></li><li><a href="#agent-09"><span>09</span>La liste d'appels du jour</a></li><li><a href="#agent-10"><span>10</span>Le candidat à présenter</a></li></ol>
+<article class="agent" id="agent-01">
+<div class="ag-tete"><span class="ag-num">01</span><h3>La fiche prospect</h3></div>
+<p class="ag-quand"><b>Quand :</b> avant un premier appel</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Rassemble sur une page ce qu'il faut savoir d'une entreprise avant de l'appeler.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-web">Web</span><span class="src src-offres">Offres</span><span class="src src-mails">Mails</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Une fiche prospect d'une page, chaque fait avec sa source.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La fiche prospect</span><button class="copier" type="button">Copier</button></div><div class="bd">Prépare la fiche prospect de <span class="ph">[nom de l'entreprise]</span>, que je vais appeler.
+1. Cherche sur le web son activité, sa taille, ses sites, ses dirigeants (leurs fonctions) et ses actualités des six derniers mois, avec la date et la source de chacune.
+2. Cherche ses offres d'emploi en ligne : sa page carrière, puis <span class="ph">[tes jobboards]</span>. Note le poste, la ville, la date de publication et le lien.
+3. Cherche dans ma messagerie nos échanges passés.
+Rends-moi une fiche d'une page, sous cinq titres : L'entreprise en trois lignes, Ce qui bouge, Ses offres en ligne, Notre historique, L'angle de mon appel.
+Règles : tu n'inventes rien. Ce que tu ne trouves pas, tu écris « non trouvé ». Chaque fait a sa source.</div></div>
+</article>
+<article class="agent" id="agent-02">
+<div class="ag-tete"><span class="ag-num">02</span><h3>Le lecteur d'offres</h3></div>
+<p class="ag-quand"><b>Quand :</b> avant d'appeler une entreprise qui recrute</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Lit les offres d'un prospect et te dit ce qu'elles révèlent de ses besoins.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-offres">Offres</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Le tableau de ses offres et trois angles d'appel.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le lecteur d'offres</span><button class="copier" type="button">Copier</button></div><div class="bd">Lis les offres d'emploi que <span class="ph">[nom de l'entreprise]</span> publie en ce moment : sa page carrière, puis <span class="ph">[tes jobboards]</span>.
+Pour chaque offre, note dans un tableau : le poste, la ville, la date de publication, depuis combien de temps elle est en ligne, si elle a été republiée, et à qui le poste est rattaché, avec la phrase de l'offre qui le dit.
+Puis dis-moi en cinq lignes ce que ces offres racontent : les postes qui reviennent, ceux qui semblent durs à pourvoir, l'urgence, ce qui peut bloquer (salaire, lieu, profil rare).
+Termine par trois angles pour mon appel, chacun appuyé sur une offre précise.
+Règles : tu cites l'offre. Tu ne supposes rien qu'elle ne dise pas.</div></div>
+</article>
+<article class="agent" id="agent-03">
+<div class="ag-tete"><span class="ag-num">03</span><h3>Les signaux d'achat</h3></div>
+<p class="ag-quand"><b>Quand :</b> chaque lundi, sur ta liste d'entreprises <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Cherche les signes qu'une entreprise va bientôt recruter.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-fichier">Fichier</span><span class="src src-web">Web</span><span class="src src-offres">Offres</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>La liste des signaux datés, avec les entreprises à appeler cette semaine.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les signaux d'achat</span><button class="copier" type="button">Copier</button></div><div class="bd">Voici les entreprises que je surveille : <span class="ph">[colle la liste, ou donne le nom de ton fichier]</span>.
+Pour chacune, cherche sur le web et sur sa page carrière les signaux des trois derniers mois : levée de fonds, rachat, ouverture de site ou d'agence, gros contrat, nomination d'un dirigeant, offres publiées ou republiées, départs annoncés.
+Rends-moi un tableau : entreprise, signal, date, source, ce que ça peut vouloir dire pour un recrutement.
+Puis classe les entreprises : 1 = à appeler cette semaine, 2 = à surveiller, 3 = rien de neuf. Donne la raison en une phrase.
+Règles : un signal sans date ni source ne compte pas. Tu n'inventes rien.</div></div>
+</article>
+<article class="agent" id="agent-04">
+<div class="ag-tete"><span class="ag-num">04</span><h3>Le bon interlocuteur</h3></div>
+<p class="ag-quand"><b>Quand :</b> avant un premier contact</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Te dit à quelle fonction t'adresser dans l'entreprise, et pourquoi.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-offres">Offres</span><span class="src src-web">Web</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Les deux fonctions à joindre, dans l'ordre, avec la raison.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le bon interlocuteur</span><button class="copier" type="button">Copier</button></div><div class="bd">Je veux joindre la bonne personne chez <span class="ph">[nom de l'entreprise]</span> au sujet de ce poste : <span class="ph">[colle l'offre, ou son lien]</span>.
+1. Trouve le service ou l'équipe du poste, et la phrase de l'offre qui l'indique (« rattaché à », « au sein de »).
+2. Donne la fonction du responsable direct le plus probable : celui qui a le trou dans son équipe. Puis la fonction à joindre en second : DRH, directeur de site ou dirigeant.
+3. Tiens compte de la taille : dans une petite entreprise, c'est souvent le dirigeant. Dans un groupe, vise le site ou la filiale de l'offre, pas le siège.
+Rends-moi les deux fonctions, dans l'ordre, avec la raison en une phrase.
+Règles : tu donnes des fonctions, jamais un nom ni une adresse devinés. C'est moi qui trouve la personne.</div></div>
+</article>
+<article class="agent" id="agent-05">
+<div class="ag-tete"><span class="ag-num">05</span><h3>L'accroche d'appel</h3></div>
+<p class="ag-quand"><b>Quand :</b> juste avant de composer le numéro</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Écrit les premières phrases de ton appel, et le message à laisser si tu tombes sur le répondeur.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-colle">Ce que tu colles</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Trois accroches de vingt secondes, à dire à voix haute, et un message de répondeur.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">L'accroche d'appel</span><button class="copier" type="button">Copier</button></div><div class="bd">Je vais appeler <span class="ph">[fonction]</span> chez <span class="ph">[nom de l'entreprise]</span>.
+Voici ce que je sais : <span class="ph">[colle la fiche prospect, une offre ou une actualité]</span>.
+Écris trois accroches différentes, de vingt secondes chacune, à dire à voix haute :
+1. une qui part d'une offre en ligne ;
+2. une qui part d'une actualité de l'entreprise ;
+3. une qui part d'un candidat que je peux présenter : <span class="ph">[trois lignes sur ton candidat, sans son nom]</span>.
+Chaque accroche : qui je suis en une phrase, pourquoi j'appelle maintenant, une question ouverte pour finir.
+Ajoute le message à laisser sur répondeur : vingt secondes, la raison de mon appel, mon numéro dit deux fois.
+Règles : phrases courtes, faites pour l'oral, sans jargon. Aucun fait que je ne t'ai pas donné.</div></div>
+</article>
+<article class="agent" id="agent-06">
+<div class="ag-tete"><span class="ag-num">06</span><h3>Les objections</h3></div>
+<p class="ag-quand"><b>Quand :</b> avant une série d'appels</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Prépare tes réponses aux objections que ce prospect risque de te faire.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Un tableau : l'objection, ta réponse courte, ta question de relance.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les objections</span><button class="copier" type="button">Copier</button></div><div class="bd">Je vais appeler <span class="ph">[nom de l'entreprise]</span> pour lui proposer mes services de recrutement sur <span class="ph">[type de postes]</span>.
+1. Relis mes comptes rendus d'appels et de rendez-vous des trois derniers mois, dans mon dossier <span class="ph">[dossier des comptes rendus]</span>, et relève les objections que j'ai déjà entendues.
+2. Ajoute les objections classiques : « on recrute en interne », « on travaille déjà avec des cabinets », « c'est trop cher », « envoyez-moi un mail », « pas de besoin en ce moment ».
+Pour chacune, écris : l'objection, une réponse de deux phrases au plus, une question pour relancer l'échange.
+Classe-les de la plus fréquente à la plus rare, et signale celles qui viennent de mes comptes rendus.
+Règles : des réponses honnêtes, sans pression. Aucun chiffre sur mon cabinet que je ne t'ai pas donné.</div></div>
+</article>
+<article class="agent" id="agent-07">
+<div class="ag-tete"><span class="ag-num">07</span><h3>Les questions de découverte</h3></div>
+<p class="ag-quand"><b>Quand :</b> avant un appel ou un rendez-vous de découverte</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Prépare les questions qui font parler ton prospect de son vrai besoin.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-colle">Ce que tu colles</span><span class="src src-offres">Offres</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Huit questions ouvertes, classées, avec ce que chaque réponse t'apprendra.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les questions de découverte</span><button class="copier" type="button">Copier</button></div><div class="bd">Prépare mes questions de découverte pour un échange avec <span class="ph">[fonction]</span> de <span class="ph">[nom de l'entreprise]</span>, au sujet de <span class="ph">[poste ou type de postes]</span>.
+Ce que je sais déjà : <span class="ph">[colle la fiche prospect ou l'offre]</span>.
+Écris huit questions ouvertes, en quatre parties :
+1. le contexte : pourquoi ce poste, pourquoi maintenant ;
+2. le besoin : ce qui fera la différence chez le bon candidat ;
+3. le process : qui décide, combien d'étapes, quel délai ;
+4. les essais passés : ce qui a déjà été tenté, et pourquoi ça n'a pas marché.
+Sous chaque question, dis en une ligne ce que la réponse m'apprendra.
+Règles : pas de question à laquelle l'offre répond déjà.</div></div>
+</article>
+<article class="agent" id="agent-08">
+<div class="ag-tete"><span class="ag-num">08</span><h3>L'historique du compte</h3></div>
+<p class="ag-quand"><b>Quand :</b> avant de rappeler un client ou un ancien prospect</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Te résume tout ce qui s'est passé avec une entreprise avant que tu la rappelles.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-mails">Mails</span><span class="src src-agenda">Agenda</span><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Une chronologie de dix lignes, où en est la relation, ce qui reste promis.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">L'historique du compte</span><button class="copier" type="button">Copier</button></div><div class="bd">Je vais rappeler <span class="ph">[nom de l'entreprise]</span>. Résume-moi tout notre historique.
+Cherche dans ma messagerie, dans mon agenda et dans mon dossier <span class="ph">[dossier des comptes rendus]</span> tout ce qui la concerne : mails, rendez-vous, propositions, missions, candidats présentés.
+Rends-moi :
+1. une chronologie de dix lignes au plus, avec les dates ;
+2. où en est la relation aujourd'hui, en une phrase ;
+3. ce que j'ai promis et pas encore fait, et ce qu'eux m'ont promis ;
+4. ce qu'il ne faut pas oublier pendant l'appel : un sujet sensible, une personne partie, un non passé.
+Règles : chaque ligne cite sa source (mail, rendez-vous ou document) et sa date. Tu n'inventes rien.</div></div>
+</article>
+<article class="agent" id="agent-09">
+<div class="ag-tete"><span class="ag-num">09</span><h3>La liste d'appels du jour</h3></div>
+<p class="ag-quand"><b>Quand :</b> chaque matin <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Choisit dans ton fichier les dix prospects à appeler aujourd'hui.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-fichier">Fichier</span><span class="src src-agenda">Agenda</span><span class="src src-mails">Mails</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Les dix appels du jour, dans l'ordre, avec la raison et la première phrase de chacun.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La liste d'appels du jour</span><button class="copier" type="button">Copier</button></div><div class="bd">Choisis les dix prospects que je dois appeler aujourd'hui.
+1. Lis mon fichier de prospection <span class="ph">[nom du fichier]</span> : entreprise, contact, statut, dernier échange, prochaine action.
+2. Regarde mon agenda du jour pour voir combien de temps j'ai pour appeler.
+3. Cherche dans ma messagerie les réponses reçues depuis hier.
+Passe d'abord : les relances prévues aujourd'hui ou en retard, les réponses reçues, les entreprises qui viennent de publier une offre, les clients sans nouvelles depuis longtemps.
+Rends-moi une liste numérotée : entreprise, contact (fonction), pourquoi l'appeler aujourd'hui, la première phrase de mon appel.
+Règles : tu ne modifies pas mon fichier. À la fin, propose-moi les mises à jour : je les valide.</div></div>
+</article>
+<article class="agent" id="agent-10">
+<div class="ag-tete"><span class="ag-num">10</span><h3>Le candidat à présenter</h3></div>
+<p class="ag-quand"><b>Quand :</b> quand tu as un bon candidat disponible</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Transforme un bon candidat en raison d'appeler dix prospects.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-cr">Comptes rendus</span><span class="src src-fichier">Fichier</span><span class="src src-offres">Offres</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Sa présentation anonyme en quatre lignes et les dix entreprises à qui la proposer.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le candidat à présenter</span><button class="copier" type="button">Copier</button></div><div class="bd">J'ai un candidat que je peux présenter à des entreprises. Voici mon compte rendu : <span class="ph">[colle-le, ou donne le nom du document]</span>.
+1. Écris sa présentation anonyme en quatre lignes : son métier, son expérience, ce qui le distingue, ce qu'il cherche (lieu, type de poste). Aucun nom, aucun employeur reconnaissable.
+2. Lis mon fichier de prospection <span class="ph">[nom du fichier]</span> et cherche les offres en ligne dans <span class="ph">[ta zone]</span> : choisis les dix entreprises à qui il pourrait le plus servir, avec la raison en une phrase.
+3. Pour chacune, écris la phrase d'accroche de mon appel.
+Règles : je ne présente un candidat qu'avec son accord. Rien ne doit permettre de le reconnaître.</div></div>
+</article>
+<a class="haut" href="#sommaire">Retour au sommaire</a></section>
+<section class="part" id="p-02"><div class="opener"><div class="gros" aria-hidden="true">02</div><div class="lab">10 agents pour</div><h2 class="op">Résumer tes rendez-vous clients</h2></div><p>Un rendez-vous client laisse derrière lui un besoin à écrire, des engagements à tenir et un mail à envoyer. Ces dix agents partent de tes notes ou de la transcription de l'échange. Tu relis, tu corriges, tu envoies. Si tu enregistres un rendez-vous, demande d'abord l'accord de ton interlocuteur.</p><ol class="ag-index"><li><a href="#agent-11"><span>11</span>La veille du rendez-vous</a></li><li><a href="#agent-12"><span>12</span>Le compte rendu de rendez-vous</a></li><li><a href="#agent-13"><span>13</span>Le brief de poste</a></li><li><a href="#agent-14"><span>14</span>Le mail récapitulatif</a></li><li><a href="#agent-15"><span>15</span>Les engagements</a></li><li><a href="#agent-16"><span>16</span>Les signaux faibles</a></li><li><a href="#agent-17"><span>17</span>La proposition commerciale</a></li><li><a href="#agent-18"><span>18</span>La fiche client</a></li><li><a href="#agent-19"><span>19</span>Le coach de rendez-vous</a></li><li><a href="#agent-20"><span>20</span>La synthèse de la semaine</a></li></ol>
+<article class="agent" id="agent-11">
+<div class="ag-tete"><span class="ag-num">11</span><h3>La veille du rendez-vous</h3></div>
+<p class="ag-quand"><b>Quand :</b> la veille de chaque rendez-vous client <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Prépare ton rendez-vous : qui tu vois, où en est la relation, ce que tu veux obtenir.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-agenda">Agenda</span><span class="src src-mails">Mails</span><span class="src src-cr">Comptes rendus</span><span class="src src-web">Web</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Une page pour préparer le rendez-vous, avec tes objectifs et tes questions.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La veille du rendez-vous</span><button class="copier" type="button">Copier</button></div><div class="bd">Prépare mon rendez-vous avec <span class="ph">[nom de l'entreprise]</span> du <span class="ph">[date]</span>.
+1. Retrouve-le dans mon agenda : les participants, l'heure, le lieu ou le lien.
+2. Cherche dans ma messagerie et dans mon dossier <span class="ph">[dossier des comptes rendus]</span> nos derniers échanges et le dernier compte rendu.
+3. Cherche sur le web les actualités de l'entreprise des trois derniers mois.
+Rends-moi une page : qui je vois (fonctions), où on en est, ce qui a changé depuis notre dernier échange, trois objectifs pour ce rendez-vous, cinq questions à poser, les documents à préparer.
+Règles : chaque fait cite sa source. Tu n'inventes rien.</div></div>
+</article>
+<article class="agent" id="agent-12">
+<div class="ag-tete"><span class="ag-num">12</span><h3>Le compte rendu de rendez-vous</h3></div>
+<p class="ag-quand"><b>Quand :</b> juste après le rendez-vous</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Transforme tes notes ou la transcription en compte rendu clair.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Un compte rendu d'une page, rangé dans ton dossier.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le compte rendu de rendez-vous</span><button class="copier" type="button">Copier</button></div><div class="bd">Voici mes notes (ou la transcription) de mon rendez-vous avec <span class="ph">[nom de l'entreprise]</span> du <span class="ph">[date]</span> : <span class="ph">[colle le texte, ou donne le nom du document]</span>.
+Écris le compte rendu, sous six titres : Participants (fonctions), Contexte, Le besoin, Le process de recrutement, Ce qui a été décidé, Prochaines étapes (qui, quoi, quand).
+Garde les chiffres exacts : salaire, nombre de postes, dates. Ce qui n'a pas été abordé s'écrit « non abordé ».
+Enregistre-le dans mon dossier <span class="ph">[dossier des comptes rendus]</span>, sous le nom « CR <span class="ph">[entreprise]</span> <span class="ph">[date]</span> », puis montre-le-moi.
+Règles : tu n'ajoutes rien qui n'a pas été dit. Tu signales les passages que tu n'as pas compris.</div></div>
+</article>
+<article class="agent" id="agent-13">
+<div class="ag-tete"><span class="ag-num">13</span><h3>Le brief de poste</h3></div>
+<p class="ag-quand"><b>Quand :</b> après un rendez-vous de prise de besoin</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Tire du rendez-vous le brief du poste à pourvoir, prêt pour ta recherche.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Le brief du poste, avec les questions encore ouvertes pour le client.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le brief de poste</span><button class="copier" type="button">Copier</button></div><div class="bd">Voici le compte rendu de mon rendez-vous avec <span class="ph">[nom de l'entreprise]</span> : <span class="ph">[colle-le, ou donne le nom du document]</span>.
+Écris le brief du poste de <span class="ph">[intitulé]</span> :
+- l'entreprise et l'équipe, en trois lignes ;
+- les missions principales ;
+- les critères impératifs, puis les critères souhaités ;
+- la rémunération, le lieu, le télétravail, la date de prise de poste ;
+- le process : étapes, interlocuteurs, délais ;
+- les arguments pour attirer les candidats ;
+- les questions encore ouvertes, à poser au client.
+Règles : ce qui n'a pas été dit va dans les questions ouvertes. Tu n'inventes ni salaire ni critère.</div></div>
+</article>
+<article class="agent" id="agent-14">
+<div class="ag-tete"><span class="ag-num">14</span><h3>Le mail récapitulatif</h3></div>
+<p class="ag-quand"><b>Quand :</b> le jour du rendez-vous</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Écrit le mail qui récapitule le rendez-vous et fixe la suite.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-cr">Comptes rendus</span><span class="src src-mails">Mails</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Un brouillon de mail au client, dans ta messagerie.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le mail récapitulatif</span><button class="copier" type="button">Copier</button></div><div class="bd">Écris le mail de récapitulatif de mon rendez-vous avec <span class="ph">[fonction]</span> de <span class="ph">[nom de l'entreprise]</span>, à partir de ce compte rendu : <span class="ph">[colle-le, ou donne le nom du document]</span>.
+Le mail : un merci d'une ligne, ce que j'ai compris du besoin en trois points, ce que je vais faire et pour quand, ce que j'attends de lui, la date de notre prochain point.
+Huit lignes au plus, avec mon ton habituel.
+Prépare-le en brouillon dans ma messagerie, en réponse à notre dernier fil s'il existe. N'envoie rien.
+Règles : aucun engagement que je n'ai pas pris pendant le rendez-vous.</div></div>
+</article>
+<article class="agent" id="agent-15">
+<div class="ag-tete"><span class="ag-num">15</span><h3>Les engagements</h3></div>
+<p class="ag-quand"><b>Quand :</b> après chaque rendez-vous</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Liste ce que chacun a promis pendant le rendez-vous, avec les dates.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-cr">Comptes rendus</span><span class="src src-agenda">Agenda</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>La liste des engagements (qui, quoi, pour quand) et les rappels à poser.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les engagements</span><button class="copier" type="button">Copier</button></div><div class="bd">Relis ce compte rendu (ou cette transcription) : <span class="ph">[colle le texte, ou donne le nom du document]</span>.
+Liste tous les engagements pris, par moi et par mon interlocuteur : qui, quoi, pour quand, avec la phrase qui le montre.
+Pour ceux qui n'ont pas de date, propose-en une.
+Puis propose-moi les rappels à poser dans mon agenda pour mes propres engagements. Ne les crée qu'après mon accord.
+Règles : un engagement flou (« on se rappelle ») est signalé comme flou.</div></div>
+</article>
+<article class="agent" id="agent-16">
+<div class="ag-tete"><span class="ag-num">16</span><h3>Les signaux faibles</h3></div>
+<p class="ag-quand"><b>Quand :</b> après un rendez-vous important</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Relève ce qui n'a pas été dit franchement pendant le rendez-vous.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Cinq points d'attention, et la question qui lève chacun.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les signaux faibles</span><button class="copier" type="button">Copier</button></div><div class="bd">Relis la transcription (ou mes notes) de mon rendez-vous avec <span class="ph">[nom de l'entreprise]</span> : <span class="ph">[colle le texte, ou donne le nom du document]</span>.
+Relève ce qui n'a pas été dit franchement : hésitations, autres cabinets en lice, budget flou, décideur absent, urgence plus ou moins réelle, désaccord entre deux interlocuteurs.
+Pour chaque point : la phrase qui te le fait penser, ce que ça peut vouloir dire, la question à poser au prochain échange pour en avoir le cœur net.
+Cinq points au plus, du plus important au moins important.
+Règles : tu t'appuies sur des phrases dites. Pas de procès d'intention.</div></div>
+</article>
+<article class="agent" id="agent-17">
+<div class="ag-tete"><span class="ag-num">17</span><h3>La proposition commerciale</h3></div>
+<p class="ag-quand"><b>Quand :</b> quand un client te demande une proposition</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Prépare ta proposition à partir du rendez-vous et de tes propositions précédentes.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Un brouillon de proposition, rangé dans ton dossier.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La proposition commerciale</span><button class="copier" type="button">Copier</button></div><div class="bd">Prépare ma proposition commerciale pour <span class="ph">[nom de l'entreprise]</span>, poste de <span class="ph">[intitulé]</span>.
+1. Lis le compte rendu du rendez-vous : <span class="ph">[colle-le, ou donne le nom du document]</span>.
+2. Lis mes deux dernières propositions dans mon dossier <span class="ph">[dossier des propositions]</span> : garde leur structure, leur ton et mes conditions.
+Écris la proposition : le contexte, ma compréhension du besoin, ma méthode de recherche, le calendrier, mes garanties, mes conditions.
+Enregistre-la en brouillon dans mon dossier <span class="ph">[dossier des propositions]</span> et montre-la-moi. N'envoie rien.
+Règles : les conditions et les honoraires viennent de mes propositions, jamais de toi. S'il en manque, écris <span class="ph">[à compléter]</span>.</div></div>
+</article>
+<article class="agent" id="agent-18">
+<div class="ag-tete"><span class="ag-num">18</span><h3>La fiche client</h3></div>
+<p class="ag-quand"><b>Quand :</b> après chaque échange important avec un client</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Tient à jour la fiche de chaque client.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-cr">Comptes rendus</span><span class="src src-mails">Mails</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>La fiche du client mise à jour, avec ce qui a changé.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La fiche client</span><button class="copier" type="button">Copier</button></div><div class="bd">Mets à jour la fiche client de <span class="ph">[nom de l'entreprise]</span> dans mon dossier <span class="ph">[dossier des fiches clients]</span>. Si elle n'existe pas, crée-la.
+Sources : le compte rendu de mon dernier rendez-vous <span class="ph">[colle-le, ou donne le nom du document]</span> et mes mails récents avec l'entreprise.
+La fiche a sept rubriques : l'entreprise, les interlocuteurs (fonction et rôle dans les recrutements), les postes recrutés avec moi, leur process de recrutement, ce qu'ils aiment et ce qu'ils n'aiment pas, l'historique, les prochaines étapes.
+Montre-moi ce que tu changes avant d'enregistrer.
+Règles : pas de donnée personnelle inutile sur les interlocuteurs. Tu n'inventes rien.</div></div>
+</article>
+<article class="agent" id="agent-19">
+<div class="ag-tete"><span class="ag-num">19</span><h3>Le coach de rendez-vous</h3></div>
+<p class="ag-quand"><b>Quand :</b> après un rendez-vous enregistré, avec l'accord de ton interlocuteur</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Relit ta façon de mener le rendez-vous et te donne trois conseils.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Ta grille du rendez-vous en cinq points, et trois conseils pour le prochain.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le coach de rendez-vous</span><button class="copier" type="button">Copier</button></div><div class="bd">Voici la transcription de mon rendez-vous avec un client : <span class="ph">[colle le texte, ou donne le nom du document]</span>.
+Évalue ma façon de le mener sur cinq points, chacun avec une phrase de la transcription comme preuve :
+1. le temps de parole : qui a parlé le plus ;
+2. mes questions : ouvertes ou fermées, et combien ;
+3. le besoin : est-ce que je l'ai creusé ou est-ce que je suis passé vite ;
+4. les objections : comment je les ai traitées ;
+5. la fin : est-ce qu'une prochaine étape datée a été fixée.
+Termine par trois conseils concrets pour mon prochain rendez-vous.
+Règles : franc et précis, sans flatterie.</div></div>
+</article>
+<article class="agent" id="agent-20">
+<div class="ag-tete"><span class="ag-num">20</span><h3>La synthèse de la semaine</h3></div>
+<p class="ag-quand"><b>Quand :</b> le vendredi <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Résume tous tes rendez-vous clients de la semaine sur une page.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-agenda">Agenda</span><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Une page : les besoins détectés, les opportunités, les comptes rendus qui manquent.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La synthèse de la semaine</span><button class="copier" type="button">Copier</button></div><div class="bd">Fais la synthèse de mes rendez-vous clients de la semaine.
+1. Liste mes rendez-vous clients et prospects de lundi à vendredi dans mon agenda.
+2. Pour chacun, retrouve le compte rendu dans mon dossier <span class="ph">[dossier des comptes rendus]</span>.
+Rends-moi une page : un tableau (entreprise, objet, besoin détecté, prochaine étape, date), puis les trois opportunités les plus avancées, puis les rendez-vous sans compte rendu.
+Règles : tu n'inventes rien sur un rendez-vous sans compte rendu : tu le marques « sans compte rendu ».</div></div>
+</article>
+<a class="haut" href="#sommaire">Retour au sommaire</a></section>
+<section class="part" id="p-03"><div class="opener"><div class="gros" aria-hidden="true">03</div><div class="lab">10 agents pour</div><h2 class="op">Relancer tes prospects et tes clients</h2></div><p>La relance est la tâche qu'on repousse le plus. Ces dix agents trouvent qui relancer, avec quel prétexte, et préparent le message en brouillon. Tu relis, tu corriges, et c'est toi qui cliques sur Envoyer.</p><ol class="ag-index"><li><a href="#agent-21"><span>21</span>Les relances dues</a></li><li><a href="#agent-22"><span>22</span>Le suivi après appel</a></li><li><a href="#agent-23"><span>23</span>La relance sans réponse</a></li><li><a href="#agent-24"><span>24</span>La relance après proposition</a></li><li><a href="#agent-25"><span>25</span>L'offre toujours en ligne</a></li><li><a href="#agent-26"><span>26</span>Le message LinkedIn</a></li><li><a href="#agent-27"><span>27</span>Le bon prétexte</a></li><li><a href="#agent-28"><span>28</span>Le réveil des anciens clients</a></li><li><a href="#agent-29"><span>29</span>Le suivi après placement</a></li><li><a href="#agent-30"><span>30</span>La demande de recommandation</a></li></ol>
+<article class="agent" id="agent-21">
+<div class="ag-tete"><span class="ag-num">21</span><h3>Les relances dues</h3></div>
+<p class="ag-quand"><b>Quand :</b> chaque matin <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Trouve les prospects et les clients qui attendent une relance.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-mails">Mails</span><span class="src src-fichier">Fichier</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>La liste des relances du jour, par priorité, avec le canal conseillé.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les relances dues</span><button class="copier" type="button">Copier</button></div><div class="bd">Trouve qui je dois relancer aujourd'hui.
+1. Cherche dans ma messagerie les mails envoyés depuis trente jours à des prospects et à des clients, restés sans réponse depuis plus de <span class="ph">[5]</span> jours ouvrés.
+2. Cherche les rappels promis : « je reviens vers vous », « rappelez-moi en <span class="ph">[mois]</span> », « on en reparle après ».
+3. Regarde dans mon fichier de prospection <span class="ph">[nom du fichier]</span> les relances prévues aujourd'hui ou en retard.
+Rends-moi une liste par priorité : entreprise, contact (fonction), dernier échange (date et objet), raison de relancer, canal conseillé (mail, appel, LinkedIn).
+Règles : tu ne relances personne toi-même. Tu laisses de côté les candidats, les fournisseurs et les newsletters.</div></div>
+</article>
+<article class="agent" id="agent-22">
+<div class="ag-tete"><span class="ag-num">22</span><h3>Le suivi après appel</h3></div>
+<p class="ag-quand"><b>Quand :</b> le jour de l'appel</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Écrit le mail qui suit un premier appel, pendant que l'échange est frais.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-colle">Ce que tu colles</span><span class="src src-mails">Mails</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Un brouillon de mail de suivi, dans ta messagerie.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le suivi après appel</span><button class="copier" type="button">Copier</button></div><div class="bd">Je viens d'avoir <span class="ph">[fonction]</span> de <span class="ph">[nom de l'entreprise]</span> au téléphone. Voici ce qu'on s'est dit : <span class="ph">[trois lignes, ou colle tes notes]</span>.
+Écris le mail de suivi : merci pour l'échange, ce que j'ai retenu de son besoin, la prochaine étape que je propose, une date.
+Six lignes au plus, avec un objet court qui reprend le sujet de l'appel.
+Prépare-le en brouillon dans ma messagerie, adressé à <span class="ph">[son adresse]</span>. N'envoie rien.
+Règles : rien qui n'a pas été dit pendant l'appel.</div></div>
+</article>
+<article class="agent" id="agent-23">
+<div class="ag-tete"><span class="ag-num">23</span><h3>La relance sans réponse</h3></div>
+<p class="ag-quand"><b>Quand :</b> quand un prospect ne répond pas</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Écrit une relance courte qui apporte un élément nouveau.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-mails">Mails</span><span class="src src-offres">Offres</span><span class="src src-web">Web</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Un brouillon de relance, différent de tes messages précédents.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La relance sans réponse</span><button class="copier" type="button">Copier</button></div><div class="bd"><span class="ph">[Nom de l'entreprise]</span> n'a pas répondu à mon dernier mail.
+1. Retrouve notre fil dans ma messagerie et relis ce que j'ai déjà envoyé.
+2. Cherche un élément nouveau depuis : une offre publiée ou republiée, une actualité, ou ce candidat que je peux présenter : <span class="ph">[trois lignes sur ton candidat, si tu en as un]</span>.
+Écris une relance de quatre lignes au plus, qui ne répète pas mes messages précédents, part de cet élément nouveau et finit par une question à laquelle on répond en une ligne.
+Prépare-la en brouillon dans ma messagerie, dans le même fil. N'envoie rien.
+Règles : pas de « je me permets de vous relancer », pas de reproche. Si tu ne trouves rien de nouveau, dis-le-moi au lieu d'écrire.</div></div>
+</article>
+<article class="agent" id="agent-24">
+<div class="ag-tete"><span class="ag-num">24</span><h3>La relance après proposition</h3></div>
+<p class="ag-quand"><b>Quand :</b> quand une proposition reste sans réponse</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Relance une proposition envoyée et restée sans réponse.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-mails">Mails</span><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Un brouillon de relance, dans le fil de la proposition.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La relance après proposition</span><button class="copier" type="button">Copier</button></div><div class="bd">J'ai envoyé une proposition à <span class="ph">[nom de l'entreprise]</span> le <span class="ph">[date]</span>, sans réponse depuis.
+1. Retrouve dans ma messagerie le mail de la proposition et les échanges qui ont suivi.
+2. Relis le compte rendu du rendez-vous qui l'a précédée, dans mon dossier <span class="ph">[dossier des comptes rendus]</span>.
+Écris une relance de cinq lignes au plus : le besoin tel que le client l'a dit, une question simple (la proposition y répond-elle ? qu'est-ce qui manque pour avancer ?) et une option pour l'aider à décider : <span class="ph">[par exemple, un point de quinze minutes]</span>.
+Prépare-la en brouillon dans ma messagerie, dans le même fil. N'envoie rien.
+Règles : aucune remise ni condition nouvelle que je ne t'ai pas donnée.</div></div>
+</article>
+<article class="agent" id="agent-25">
+<div class="ag-tete"><span class="ag-num">25</span><h3>L'offre toujours en ligne</h3></div>
+<p class="ag-quand"><b>Quand :</b> chaque semaine <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Repère les offres de tes prospects qui restent en ligne, et prépare le message qui propose ton aide.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-fichier">Fichier</span><span class="src src-offres">Offres</span><span class="src src-mails">Mails</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Les offres toujours en ligne chez tes prospects, et un brouillon par entreprise.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">L'offre toujours en ligne</span><button class="copier" type="button">Copier</button></div><div class="bd">Voici les entreprises que j'ai déjà contactées : <span class="ph">[colle la liste, ou donne le nom de ton fichier]</span>.
+1. Pour chacune, cherche ses offres en ligne : sa page carrière, puis <span class="ph">[tes jobboards]</span>.
+2. Garde les offres en ligne depuis plus de <span class="ph">[30]</span> jours, ou republiées.
+3. Retrouve dans ma messagerie mon dernier échange avec l'entreprise.
+Pour chaque offre retenue, écris un mail de quatre lignes : le poste toujours ouvert, ce que je peux apporter (ma façon de chercher, un candidat si j'en ai un), une question simple.
+Prépare chaque mail en brouillon dans ma messagerie. N'envoie rien.
+Règles : tu cites l'offre et sa date de publication. Si tu ne trouves pas la date, tu le dis.</div></div>
+</article>
+<article class="agent" id="agent-26">
+<div class="ag-tete"><span class="ag-num">26</span><h3>Le message LinkedIn</h3></div>
+<p class="ag-quand"><b>Quand :</b> quand le mail ne passe pas</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Écrit un message LinkedIn court pour reprendre contact.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-mails">Mails</span><span class="src src-web">Web</span><span class="src src-offres">Offres</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Trois versions de moins de 300 caractères, que tu envoies toi-même.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le message LinkedIn</span><button class="copier" type="button">Copier</button></div><div class="bd">Je veux reprendre contact sur LinkedIn avec <span class="ph">[fonction]</span> de <span class="ph">[nom de l'entreprise]</span>.
+Retrouve dans ma messagerie ce qui s'est passé jusqu'ici, ou pars de ce résumé : <span class="ph">[une ligne]</span>.
+Écris trois versions d'un message de moins de 300 caractères : une qui part d'une actualité de l'entreprise, une qui part d'une offre en ligne, une qui part de notre dernier échange.
+Chaque version finit par une question, sans lien ni pièce jointe.
+Règles : tu écris, je copie et j'envoie moi-même. Tu n'ouvres pas LinkedIn.</div></div>
+</article>
+<article class="agent" id="agent-27">
+<div class="ag-tete"><span class="ag-num">27</span><h3>Le bon prétexte</h3></div>
+<p class="ag-quand"><b>Quand :</b> chaque semaine, sur tes prospects froids <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Trouve une raison utile de reprendre contact avec chaque prospect froid.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-fichier">Fichier</span><span class="src src-web">Web</span><span class="src src-offres">Offres</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Un prétexte daté et les deux premières phrases de ton message, pour chaque prospect.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le bon prétexte</span><button class="copier" type="button">Copier</button></div><div class="bd">Voici mes prospects sans échange depuis plus de <span class="ph">[trois mois]</span> : <span class="ph">[colle la liste, ou donne le nom de ton fichier]</span>.
+Pour chacun, cherche un bon prétexte de reprise de contact, daté de moins de trente jours : une actualité, une nomination, une ouverture de site, une offre publiée, un salon où il sera.
+Rends-moi un tableau : entreprise, prétexte, date, source, les deux premières phrases de mon message.
+Mets en bas les entreprises sans prétexte, avec « rien de récent ».
+Règles : un prétexte sans source ne compte pas. Pas de félicitations creuses.</div></div>
+</article>
+<article class="agent" id="agent-28">
+<div class="ag-tete"><span class="ag-num">28</span><h3>Le réveil des anciens clients</h3></div>
+<p class="ag-quand"><b>Quand :</b> une fois par mois <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Repère tes clients sans mission depuis six mois, et prépare de quoi les recontacter.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-mails">Mails</span><span class="src src-cr">Comptes rendus</span><span class="src src-offres">Offres</span><span class="src src-web">Web</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>La liste des anciens clients à recontacter, et un brouillon pour chacun.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le réveil des anciens clients</span><button class="copier" type="button">Copier</button></div><div class="bd">Trouve mes anciens clients à recontacter.
+1. Cherche dans ma messagerie et dans mon dossier <span class="ph">[dossier des missions]</span> les entreprises pour qui j'ai fait une mission, et la date de notre dernier échange.
+2. Garde celles sans échange depuis plus de <span class="ph">[six mois]</span>.
+3. Pour chacune, cherche ses offres en ligne et ses actualités récentes.
+Rends-moi un tableau : entreprise, dernière mission, dernier échange, ce qui a bougé chez eux. Puis, pour chacune, un mail de quatre lignes qui rappelle notre dernière mission et part de ce qui a bougé.
+Prépare les mails en brouillon dans ma messagerie. N'envoie rien.
+Règles : tu n'inventes ni mission ni résultat.</div></div>
+</article>
+<article class="agent" id="agent-29">
+<div class="ag-tete"><span class="ag-num">29</span><h3>Le suivi après placement</h3></div>
+<p class="ag-quand"><b>Quand :</b> le jour d'un placement</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Prépare le suivi d'un candidat placé, et l'occasion de parler des besoins suivants.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-colle">Ce que tu colles</span><span class="src src-agenda">Agenda</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Trois points de suivi datés, avec un message au client et un au candidat pour chacun.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le suivi après placement</span><button class="copier" type="button">Copier</button></div><div class="bd">J'ai placé <span class="ph">[prénom du candidat]</span> chez <span class="ph">[nom de l'entreprise]</span>, au poste de <span class="ph">[intitulé]</span>, avec une prise de poste le <span class="ph">[date]</span> et une période d'essai de <span class="ph">[durée]</span>.
+1. Propose-moi trois points de suivi : deux semaines après la prise de poste, avant la fin de la période d'essai, six mois après.
+2. Pour chaque point, écris un message court au client et un au candidat. Au deuxième point, le message au client demande aussi s'il a d'autres besoins.
+3. Propose les rappels à poser dans mon agenda. Ne les crée qu'après mon accord.
+Rends-moi les messages ici : je les enverrai moi-même, aux bonnes dates.
+Règles : rien sur le salaire ni sur le contrat dans les messages.</div></div>
+</article>
+<article class="agent" id="agent-30">
+<div class="ag-tete"><span class="ag-num">30</span><h3>La demande de recommandation</h3></div>
+<p class="ag-quand"><b>Quand :</b> à la fin d'une mission réussie</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Écrit la demande de recommandation ou de mise en relation à un client satisfait.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-colle">Ce que tu colles</span><span class="src src-mails">Mails</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Un brouillon de demande, dans ton dernier fil avec lui.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La demande de recommandation</span><button class="copier" type="button">Copier</button></div><div class="bd"><span class="ph">[Fonction]</span> de <span class="ph">[nom de l'entreprise]</span> est satisfait de la mission que je viens de terminer : <span class="ph">[le poste pourvu, et ce qu'il en a dit, mot pour mot si possible]</span>.
+Écris un mail de cinq lignes qui :
+1. le remercie, avec un détail précis de la mission ;
+2. lui demande s'il accepterait de me recommander, par une recommandation LinkedIn ou une phrase que je pourrais citer ;
+3. lui demande s'il connaît un dirigeant ou un responsable qui recrute en ce moment, à qui il pourrait me présenter.
+Prépare-le en brouillon dans ma messagerie, dans notre dernier fil. N'envoie rien.
+Règles : une demande simple, sans insistance. Il doit pouvoir dire non facilement.</div></div>
+</article>
+<a class="haut" href="#sommaire">Retour au sommaire</a></section>
+<aside class="offre offre-milieu" aria-label="Diagnostic gratuit">
+  <div class="offre-corps">
+    <span class="offre-lab">Diagnostic gratuit</span>
+    <p class="offre-titre">Tu ne sais pas par quel agent commencer ?</p>
+    <p>En 20 minutes, on regarde ta semaine et tes outils, et je te dis lesquels lancer en premier.</p>
+  </div>
+  <div class="offre-action"><a class="offre-btn" href="/diagnostic/" target="_blank" rel="noopener" data-offre="agents-milieu">Mon diagnostic gratuit →</a><span class="offre-note"><svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M37 19 C 27 22, 13 18, 8 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3.5 12 L8 5 L14.5 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>20 minutes, c'est offert</span></div>
+  <p class="offre-alt">Tu veux surtout que ta prospection soit prête chaque matin ? C'est le travail de Mini-Clay : <a href="/diagnostic/" target="_blank" rel="noopener" data-offre="agents-mini-clay-milieu">on en parle au même rendez-vous</a>.</p>
+</aside>
+
+<section class="part" id="p-04"><div class="opener"><div class="gros" aria-hidden="true">04</div><div class="lab">10 agents pour</div><h2 class="op">Analyser ta prospection</h2></div><p>Tu sais combien d'appels tu passes. Tu sais moins lesquels finissent en rendez-vous, et pourquoi. Ces dix agents lisent tes mails, ton agenda, tes comptes rendus et ton fichier, et te disent ce qui marche. Pour les chiffres, la source la plus sûre reste ton fichier de prospection : exporte-le de ton CRM s'il le faut.</p><ol class="ag-index"><li><a href="#agent-31"><span>31</span>Le bilan de la semaine</a></li><li><a href="#agent-32"><span>32</span>Le taux de réponse</a></li><li><a href="#agent-33"><span>33</span>Les messages qui marchent</a></li><li><a href="#agent-34"><span>34</span>Les objections du mois</a></li><li><a href="#agent-35"><span>35</span>Le portefeuille de prospects</a></li><li><a href="#agent-36"><span>36</span>Les affaires en cours</a></li><li><a href="#agent-37"><span>37</span>Les secteurs qui recrutent</a></li><li><a href="#agent-38"><span>38</span>Le client idéal</a></li><li><a href="#agent-39"><span>39</span>Les affaires perdues</a></li><li><a href="#agent-40"><span>40</span>Le rapport du mois</a></li></ol>
+<article class="agent" id="agent-31">
+<div class="ag-tete"><span class="ag-num">31</span><h3>Le bilan de la semaine</h3></div>
+<p class="ag-quand"><b>Quand :</b> le vendredi <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Compte ce que tu as fait cette semaine et le compare à tes objectifs.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-agenda">Agenda</span><span class="src src-mails">Mails</span><span class="src src-fichier">Fichier</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Le tableau de ta semaine, trois constats et une action pour la suivante.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le bilan de la semaine</span><button class="copier" type="button">Copier</button></div><div class="bd">Fais le bilan de ma semaine de prospection.
+1. Compte dans mon agenda les rendez-vous clients et prospects de la semaine.
+2. Compte dans ma messagerie les mails de prospection envoyés et les réponses reçues.
+3. Lis mon fichier de prospection <span class="ph">[nom du fichier]</span> : appels notés, nouveaux contacts, propositions envoyées.
+Rends-moi un tableau : ce que j'ai fait, mes objectifs <span class="ph">[tes objectifs de la semaine]</span>, l'écart.
+Puis trois constats, chacun appuyé sur un chiffre du tableau, et une action pour la semaine prochaine.
+Règles : un chiffre que tu ne peux pas compter s'écrit « non mesuré ». Tu ne l'estimes pas.</div></div>
+</article>
+<article class="agent" id="agent-32">
+<div class="ag-tete"><span class="ag-num">32</span><h3>Le taux de réponse</h3></div>
+<p class="ag-quand"><b>Quand :</b> une fois par mois <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Mesure qui te répond, et à quel message.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-mails">Mails</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Les taux de réponse par type de message, par secteur et par fonction.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le taux de réponse</span><button class="copier" type="button">Copier</button></div><div class="bd">Mesure le taux de réponse de ma prospection par mail sur les <span class="ph">[deux]</span> derniers mois.
+1. Cherche dans ma messagerie mes mails de prospection envoyés : premiers contacts et relances.
+2. Pour chacun, regarde s'il a reçu une réponse, et laquelle : intéressé, pas maintenant, non, renvoi vers quelqu'un d'autre.
+Rends-moi trois tableaux : le taux de réponse par type de message (premier contact, relance 1, relance 2), par secteur, et par fonction du destinataire.
+Puis les trois enseignements les plus nets, avec le nombre de mails derrière chacun.
+Règles : sous <span class="ph">[20]</span> mails, tu écris que l'échantillon est trop petit pour conclure.</div></div>
+</article>
+<article class="agent" id="agent-33">
+<div class="ag-tete"><span class="ag-num">33</span><h3>Les messages qui marchent</h3></div>
+<p class="ag-quand"><b>Quand :</b> une fois par mois</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Compare tes mails qui ont eu une réponse à ceux qui n'en ont pas eu.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-mails">Mails</span><span class="src src-colle">Ce que tu colles</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Cinq règles tirées de tes propres mails, et ton mail type réécrit.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les messages qui marchent</span><button class="copier" type="button">Copier</button></div><div class="bd">Compare mes mails de prospection des <span class="ph">[trois]</span> derniers mois qui ont reçu une réponse positive à ceux restés sans réponse. Cherche-les dans ma messagerie.
+Compare : l'objet, la longueur, la première phrase, la raison donnée pour écrire, la présence d'un candidat, la question de fin, le jour et l'heure d'envoi.
+Rends-moi cinq règles tirées de mes propres mails, chacune avec un exemple de chaque côté.
+Puis réécris mon mail type selon ces règles : <span class="ph">[colle ton mail type]</span>.
+Règles : tu t'appuies sur mes mails, pas sur des conseils généraux. Tu dis combien de mails tu as comparés.</div></div>
+</article>
+<article class="agent" id="agent-34">
+<div class="ag-tete"><span class="ag-num">34</span><h3>Les objections du mois</h3></div>
+<p class="ag-quand"><b>Quand :</b> une fois par mois <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Classe les objections entendues ce mois-ci, et les réponses qui ont marché.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-cr">Comptes rendus</span><span class="src src-mails">Mails</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Les objections classées par fréquence, avec ta meilleure réponse à chacune.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les objections du mois</span><button class="copier" type="button">Copier</button></div><div class="bd">Relis mes comptes rendus d'appels et de rendez-vous du mois, dans mon dossier <span class="ph">[dossier des comptes rendus]</span>, et les réponses négatives reçues dans ma messagerie.
+Relève chaque objection : le motif, l'entreprise, la date.
+Rends-moi :
+1. les objections classées de la plus fréquente à la plus rare, avec leur nombre ;
+2. pour chacune, la réponse qui a le mieux marché, si un compte rendu le montre ;
+3. celles qui reviennent souvent et pour lesquelles je n'ai pas encore de bonne réponse.
+Règles : tu cites les comptes rendus. Tu ne comptes pas deux fois la même objection d'une même entreprise.</div></div>
+</article>
+<article class="agent" id="agent-35">
+<div class="ag-tete"><span class="ag-num">35</span><h3>Le portefeuille de prospects</h3></div>
+<p class="ag-quand"><b>Quand :</b> une fois par mois <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Classe tes prospects en chauds, tièdes et froids, et te dit quoi faire avec chacun.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-fichier">Fichier</span><span class="src src-mails">Mails</span><span class="src src-agenda">Agenda</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Tes prospects classés, avec la prochaine action et sa date.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le portefeuille de prospects</span><button class="copier" type="button">Copier</button></div><div class="bd">Classe mes prospects. Lis mon fichier de prospection <span class="ph">[nom du fichier]</span>, puis vérifie dans ma messagerie et mon agenda le dernier échange avec chacun.
+Chaud : un rendez-vous ou une réponse positive depuis moins d'un mois, ou un besoin dit.
+Tiède : un échange depuis moins de trois mois, sans besoin dit.
+Froid : rien depuis plus de trois mois.
+Rends-moi un tableau par catégorie : entreprise, contact (fonction), dernier échange (date et objet), prochaine action, date conseillée.
+Termine par les prospects dont la catégorie dans mon fichier n'est plus la bonne.
+Règles : tu ne modifies pas mon fichier. Tu me proposes les changements.</div></div>
+</article>
+<article class="agent" id="agent-36">
+<div class="ag-tete"><span class="ag-num">36</span><h3>Les affaires en cours</h3></div>
+<p class="ag-quand"><b>Quand :</b> le lundi matin <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Fait le point sur tes propositions et tes besoins en cours, et te dit lesquels pousser.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-fichier">Fichier</span><span class="src src-mails">Mails</span><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Le point sur chaque affaire, et les trois à pousser cette semaine.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les affaires en cours</span><button class="copier" type="button">Copier</button></div><div class="bd">Fais le point sur mes affaires en cours : les propositions envoyées et les besoins dits par des clients ou des prospects.
+Sources : mon fichier de prospection <span class="ph">[nom du fichier]</span>, mes mails des deux derniers mois, mes comptes rendus dans mon dossier <span class="ph">[dossier des comptes rendus]</span>.
+Pour chaque affaire : entreprise, poste, date de la proposition, montant s'il est écrit dans un document, dernier échange, prochaine étape, ce qui pourrait la faire échouer.
+Puis les trois affaires à pousser cette semaine, avec l'action précise pour chacune.
+Règles : un montant absent des documents reste vide. Tu ne donnes aucune probabilité sans la justifier.</div></div>
+</article>
+<article class="agent" id="agent-37">
+<div class="ag-tete"><span class="ag-num">37</span><h3>Les secteurs qui recrutent</h3></div>
+<p class="ag-quand"><b>Quand :</b> une fois par mois <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Regarde quels secteurs et quels postes recrutent le plus dans tes métiers et ta zone.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-offres">Offres</span><span class="src src-web">Web</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Le classement des secteurs, des postes et des employeurs qui publient le plus.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les secteurs qui recrutent</span><button class="copier" type="button">Copier</button></div><div class="bd">Je recrute des <span class="ph">[tes métiers]</span> dans <span class="ph">[ta zone]</span>.
+Cherche les offres publiées ces trente derniers jours sur <span class="ph">[tes jobboards]</span> pour ces métiers et cette zone. Garde les employeurs directs : retire les cabinets, l'intérim et les offres sans nom d'employeur.
+Rends-moi :
+1. les secteurs qui publient le plus, avec le nombre d'offres ;
+2. les intitulés de postes qui reviennent le plus ;
+3. les dix employeurs qui publient le plus, avec le nombre d'offres de chacun ;
+4. où concentrer ma prospection le mois prochain, en trois lignes.
+Règles : tu dis combien d'offres tu as lues, et sur quels sites. Pas de tendance tirée d'un petit nombre.</div></div>
+</article>
+<article class="agent" id="agent-38">
+<div class="ag-tete"><span class="ag-num">38</span><h3>Le client idéal</h3></div>
+<p class="ag-quand"><b>Quand :</b> une fois par trimestre</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Dessine le portrait de ton meilleur client à partir de tes missions gagnées.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-cr">Comptes rendus</span><span class="src src-mails">Mails</span><span class="src src-fichier">Fichier</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Le portrait de ton client idéal, tes critères de choix et les prospects qui les cochent.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le client idéal</span><button class="copier" type="button">Copier</button></div><div class="bd">Dessine le portrait de mon client idéal.
+1. Liste mes missions gagnées des <span class="ph">[douze]</span> derniers mois, à partir de mon dossier <span class="ph">[dossier des missions]</span> et de ma messagerie.
+2. Pour chacune, note : le secteur, la taille de l'entreprise, le poste, la fonction de celui qui a signé, comment le contact est né, le délai entre le premier échange et la signature, et s'il y a eu d'autres missions ensuite.
+Rends-moi le portrait en cinq lignes, puis les critères pour choisir mes prochains prospects, puis les entreprises de mon fichier de prospection <span class="ph">[nom du fichier]</span> qui en cochent le plus.
+Règles : tu dis sur combien de missions tu t'appuies. Tu n'inventes aucune mission.</div></div>
+</article>
+<article class="agent" id="agent-39">
+<div class="ag-tete"><span class="ag-num">39</span><h3>Les affaires perdues</h3></div>
+<p class="ag-quand"><b>Quand :</b> une fois par trimestre</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Cherche à quel moment et pourquoi tes affaires se perdent.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-mails">Mails</span><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Les causes classées par fréquence, et trois changements à faire.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les affaires perdues</span><button class="copier" type="button">Copier</button></div><div class="bd">Analyse mes affaires perdues des <span class="ph">[six]</span> derniers mois : propositions refusées ou sans suite, prospects qui ont dit non après un rendez-vous.
+Sources : ma messagerie et mes comptes rendus dans mon dossier <span class="ph">[dossier des comptes rendus]</span>.
+Pour chaque affaire : l'entreprise, l'étape où elle s'est arrêtée (premier appel, rendez-vous, proposition, négociation), la raison donnée, et la raison probable si elle diffère, avec la phrase qui le montre.
+Rends-moi les causes classées par fréquence, puis trois changements à faire dans ma façon de travailler.
+Règles : une raison sans trace écrite s'écrit « raison inconnue ».</div></div>
+</article>
+<article class="agent" id="agent-40">
+<div class="ag-tete"><span class="ag-num">40</span><h3>Le rapport du mois</h3></div>
+<p class="ag-quand"><b>Quand :</b> le dernier jour du mois <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Résume ton mois de prospection en une page : activité, résultats, leçons, objectifs.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-agenda">Agenda</span><span class="src src-mails">Mails</span><span class="src src-cr">Comptes rendus</span><span class="src src-fichier">Fichier</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Ton rapport du mois en une page, rangé dans ton dossier.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le rapport du mois</span><button class="copier" type="button">Copier</button></div><div class="bd">Écris mon rapport de prospection du mois de <span class="ph">[mois]</span>.
+Sources : mon agenda, ma messagerie, mes comptes rendus dans mon dossier <span class="ph">[dossier des comptes rendus]</span> et mon fichier de prospection <span class="ph">[nom du fichier]</span>.
+Une page, en cinq parties :
+1. l'activité : appels, mails, rendez-vous, propositions, avec les chiffres ;
+2. les résultats : nouvelles missions, missions en cours, affaires perdues ;
+3. ce qui a marché, avec un exemple ;
+4. ce qui n'a pas marché, avec un exemple ;
+5. trois objectifs chiffrés pour le mois prochain.
+Enregistre-le dans mon dossier <span class="ph">[dossier des rapports]</span> sous le nom « Rapport prospection <span class="ph">[mois]</span> ».
+Règles : un chiffre que tu ne trouves pas s'écrit « non mesuré ».</div></div>
+</article>
+<a class="haut" href="#sommaire">Retour au sommaire</a></section>
+<section class="part" id="p-05"><div class="opener"><div class="gros" aria-hidden="true">05</div><div class="lab">10 agents pour</div><h2 class="op">Organiser ta semaine</h2></div><p>La prospection se fait dans les créneaux qu'on protège, ou elle ne se fait pas. Ces dix agents lisent ton agenda et ta messagerie, et te rendent une semaine où la prospection a sa place.</p><ol class="ag-index"><li><a href="#agent-41"><span>41</span>Le plan de la semaine</a></li><li><a href="#agent-42"><span>42</span>Le brief du matin</a></li><li><a href="#agent-43"><span>43</span>Le tri des mails</a></li><li><a href="#agent-44"><span>44</span>Les promesses en attente</a></li><li><a href="#agent-45"><span>45</span>Les créneaux de prospection</a></li><li><a href="#agent-46"><span>46</span>La prise de rendez-vous</a></li><li><a href="#agent-47"><span>47</span>La to-do en vrac</a></li><li><a href="#agent-48"><span>48</span>Le temps passé</a></li><li><a href="#agent-49"><span>49</span>La revue du vendredi</a></li><li><a href="#agent-50"><span>50</span>La réunion d'équipe</a></li></ol>
+<article class="agent" id="agent-41">
+<div class="ag-tete"><span class="ag-num">41</span><h3>Le plan de la semaine</h3></div>
+<p class="ag-quand"><b>Quand :</b> le lundi matin <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Prépare ta semaine : rendez-vous, priorités, relances, créneaux pour prospecter.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-agenda">Agenda</span><span class="src src-mails">Mails</span><span class="src src-fichier">Fichier</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Ta semaine sur une page, avec les créneaux de prospection à bloquer.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le plan de la semaine</span><button class="copier" type="button">Copier</button></div><div class="bd">Prépare ma semaine.
+1. Lis mon agenda de lundi à vendredi.
+2. Cherche dans ma messagerie ce qui attend une réponse ou une action de ma part.
+3. Lis dans mon fichier de prospection <span class="ph">[nom du fichier]</span> les relances prévues cette semaine.
+Rends-moi ma semaine sur une page : les rendez-vous de chaque jour, les trois priorités de la semaine, les relances jour par jour, et <span class="ph">[trois]</span> créneaux de <span class="ph">[1 h 30]</span> pour prospecter, placés dans les trous de mon agenda.
+Propose-moi les créneaux. Ne crée rien dans mon agenda avant mon accord.
+Règles : pas de créneau de prospection après <span class="ph">[17 h]</span>, ni sur l'heure du déjeuner.</div></div>
+</article>
+<article class="agent" id="agent-42">
+<div class="ag-tete"><span class="ag-num">42</span><h3>Le brief du matin</h3></div>
+<p class="ag-quand"><b>Quand :</b> chaque matin <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Te prépare chaque matin une page : tes rendez-vous, les mails importants, tes trois priorités.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-agenda">Agenda</span><span class="src src-mails">Mails</span><span class="src src-cr">Comptes rendus</span><span class="src src-fichier">Fichier</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Ta journée sur une page.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le brief du matin</span><button class="copier" type="button">Copier</button></div><div class="bd">Prépare mon brief du jour.
+1. Mes rendez-vous du jour dans mon agenda : pour chacun, qui, l'objet, et une ligne d'historique tirée de ma messagerie ou de mon dossier <span class="ph">[dossier des comptes rendus]</span>.
+2. Les mails reçus depuis hier qui attendent une réponse de ma part (client, prospect ou candidat), les plus urgents d'abord.
+3. Les relances prévues aujourd'hui dans mon fichier de prospection <span class="ph">[nom du fichier]</span>.
+Termine par mes trois priorités du jour, en une ligne chacune.
+Une page au plus, sans les newsletters ni les notifications.
+Règles : tu ne réponds à aucun mail. Tu ne déplaces aucun rendez-vous.</div></div>
+</article>
+<article class="agent" id="agent-43">
+<div class="ag-tete"><span class="ag-num">43</span><h3>Le tri des mails</h3></div>
+<p class="ag-quand"><b>Quand :</b> en début et en fin de journée <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Trie ta boîte de réception et prépare les réponses simples en brouillon.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-mails">Mails</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Ta boîte triée en quatre groupes, et les brouillons des réponses simples.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le tri des mails</span><button class="copier" type="button">Copier</button></div><div class="bd">Trie ma boîte de réception depuis <span class="ph">[hier 18 h]</span>.
+Classe chaque mail dans l'un de quatre groupes : À traiter aujourd'hui (un client, un prospect ou un candidat attend une réponse), Cette semaine, Pour info, Sans intérêt.
+Pour chaque mail à traiter aujourd'hui : qui, quoi, ce qu'il attend de moi, en une ligne.
+Pour les réponses simples (confirmer un rendez-vous, accuser réception, donner une information que tu trouves dans mes mails), prépare un brouillon dans le fil. N'envoie rien.
+Règles : tu ne supprimes rien et tu n'archives rien. Les mails sur des candidats vont dans « À traiter aujourd'hui ».</div></div>
+</article>
+<article class="agent" id="agent-44">
+<div class="ag-tete"><span class="ag-num">44</span><h3>Les promesses en attente</h3></div>
+<p class="ag-quand"><b>Quand :</b> le jeudi <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Retrouve ce que tu as promis et que tu n'as pas encore fait.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-mails">Mails</span><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>La liste de tes promesses non tenues, les plus en retard d'abord.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les promesses en attente</span><button class="copier" type="button">Copier</button></div><div class="bd">Retrouve ce que j'ai promis et pas encore fait.
+1. Cherche dans les mails que j'ai envoyés depuis <span class="ph">[quinze jours]</span> les promesses : « je vous envoie », « je reviens vers vous », « je vous rappelle », « je vous propose des profils ».
+2. Cherche les mêmes engagements dans mes comptes rendus de la période, dans mon dossier <span class="ph">[dossier des comptes rendus]</span>.
+3. Pour chaque promesse, vérifie dans ma messagerie si elle a été tenue.
+Rends-moi les promesses non tenues : à qui, quoi, promise le, pour quand, les plus en retard d'abord.
+Règles : une promesse dont tu ne sais pas si elle a été tenue est marquée « à vérifier ».</div></div>
+</article>
+<article class="agent" id="agent-45">
+<div class="ag-tete"><span class="ag-num">45</span><h3>Les créneaux de prospection</h3></div>
+<p class="ag-quand"><b>Quand :</b> le vendredi, pour la semaine suivante</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Trouve et protège dans ton agenda le temps de prospecter.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-agenda">Agenda</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Les créneaux proposés, posés dans ton agenda une fois que tu les as validés.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Les créneaux de prospection</span><button class="copier" type="button">Copier</button></div><div class="bd">Trouve dans mon agenda de la semaine prochaine <span class="ph">[trois]</span> créneaux de <span class="ph">[1 h 30]</span> pour prospecter.
+D'abord le matin, entre <span class="ph">[9 h et 11 h 30]</span>, puis l'après-midi, entre <span class="ph">[14 h et 16 h 30]</span>. Jamais deux créneaux le même jour. Au moins quinze minutes libres avant et après.
+Si la semaine est trop pleine, dis-le et propose ce qui pourrait bouger.
+Montre-moi les créneaux. Après mon accord, crée-les dans mon agenda sous le nom « Prospection », en occupé.
+Règles : tu ne déplaces aucun rendez-vous existant.</div></div>
+</article>
+<article class="agent" id="agent-46">
+<div class="ag-tete"><span class="ag-num">46</span><h3>La prise de rendez-vous</h3></div>
+<p class="ag-quand"><b>Quand :</b> quand on te demande un rendez-vous</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Propose trois créneaux à ton interlocuteur et prépare le mail.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-agenda">Agenda</span><span class="src src-mails">Mails</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Trois créneaux et le mail qui les propose, en brouillon.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La prise de rendez-vous</span><button class="copier" type="button">Copier</button></div><div class="bd"><span class="ph">[Fonction]</span> de <span class="ph">[nom de l'entreprise]</span> veut un rendez-vous de <span class="ph">[durée]</span>, <span class="ph">[en visio, chez lui ou au téléphone]</span>.
+1. Trouve dans mon agenda trois créneaux libres dans les <span class="ph">[dix]</span> prochains jours ouvrés, sur au moins deux jours différents. S'il faut se déplacer, garde le temps du trajet avant et après.
+2. Écris un mail de quatre lignes qui propose ces trois créneaux, et une solution s'il n'est libre à aucun.
+Prépare-le en brouillon dans ma messagerie, dans le fil de sa demande. N'envoie rien.
+Règles : tu ne poses rien dans mon agenda tant qu'il n'a pas répondu.</div></div>
+</article>
+<article class="agent" id="agent-47">
+<div class="ag-tete"><span class="ag-num">47</span><h3>La to-do en vrac</h3></div>
+<p class="ag-quand"><b>Quand :</b> quand tes notes s'entassent</p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Transforme tes notes en vrac en liste de tâches claire.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-colle">Ce que tu colles</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Tes tâches classées par jour, avec le temps que prend chacune.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La to-do en vrac</span><button class="copier" type="button">Copier</button></div><div class="bd">Voici mes notes en vrac, dictées ou prises entre deux appels : <span class="ph">[colle le texte]</span>.
+Transforme-les en liste de tâches. Pour chaque tâche : un verbe d'action, l'entreprise ou la personne concernée, le temps qu'elle prendra (5 minutes, 30 minutes, plus), la date limite si elle est dite.
+Classe-les en trois groupes : aujourd'hui, cette semaine, plus tard.
+Regroupe les tâches de cinq minutes : je les ferai d'un coup.
+Règles : ce que tu ne comprends pas, tu me le signales au lieu de le deviner.</div></div>
+</article>
+<article class="agent" id="agent-48">
+<div class="ag-tete"><span class="ag-num">48</span><h3>Le temps passé</h3></div>
+<p class="ag-quand"><b>Quand :</b> une fois par mois <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Te montre où passe ton temps, d'après ton agenda.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-agenda">Agenda</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>La répartition de ton temps, semaine par semaine, et ce que tu pourrais déplacer.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Le temps passé</span><button class="copier" type="button">Copier</button></div><div class="bd">Analyse mon agenda du mois dernier.
+Classe chaque événement dans l'un de cinq types : rendez-vous clients, rendez-vous et entretiens candidats, prospection, interne et administratif, autre. Si le type n'est pas clair, mets-le dans « autre » et liste ces événements.
+Rends-moi les heures et la part de chaque type, semaine par semaine, puis trois constats.
+Termine par ce que je pourrais déplacer ou déléguer pour gagner <span class="ph">[trois]</span> heures de prospection par semaine.
+Règles : tu ne comptes que ce qui est dans mon agenda, et tu le précises dans le résultat.</div></div>
+</article>
+<article class="agent" id="agent-49">
+<div class="ag-tete"><span class="ag-num">49</span><h3>La revue du vendredi</h3></div>
+<p class="ag-quand"><b>Quand :</b> le vendredi après-midi <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Fait le point : ce qui a avancé, ce qui bloque, ce qui part sur lundi.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-agenda">Agenda</span><span class="src src-mails">Mails</span><span class="src src-fichier">Fichier</span><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>Le point sur ta semaine et la liste pour lundi matin.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La revue du vendredi</span><button class="copier" type="button">Copier</button></div><div class="bd">Fais ma revue de fin de semaine.
+1. Relis mon agenda de la semaine et mes comptes rendus dans mon dossier <span class="ph">[dossier des comptes rendus]</span>.
+2. Relis mes mails envoyés et reçus de la semaine.
+3. Relis mon fichier de prospection <span class="ph">[nom du fichier]</span>.
+Rends-moi : ce qui a avancé (trois lignes), ce qui bloque et pourquoi, les mails restés sans réponse de ma part, les relances à faire lundi, et le premier appel à passer lundi matin.
+Une page au plus.
+Règles : tu ne modifies rien. Tu proposes, je décide.</div></div>
+</article>
+<article class="agent" id="agent-50">
+<div class="ag-tete"><span class="ag-num">50</span><h3>La réunion d'équipe</h3></div>
+<p class="ag-quand"><b>Quand :</b> avant la réunion d'équipe, si tu diriges des consultants <span class="ag-routine">Routine possible</span></p>
+<dl class="ag-fiche"><div><dt>Ce qu'il fait</dt><dd>Prépare la réunion d'équipe à partir du fichier commun de l'équipe.</dd></div><div><dt>Ce qu'il a le droit de lire</dt><dd><span class="src src-fichier">Fichier</span><span class="src src-cr">Comptes rendus</span></dd></div><div><dt>Ce qu'il te rend</dt><dd>L'ordre du jour et le point de chaque consultant.</dd></div></dl>
+<div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">La réunion d'équipe</span><button class="copier" type="button">Copier</button></div><div class="bd">Prépare ma réunion d'équipe du <span class="ph">[date]</span>.
+1. Lis notre fichier de prospection commun <span class="ph">[nom du fichier]</span> : pour chaque consultant, les nouveaux contacts, les rendez-vous, les propositions et les missions gagnées depuis la dernière réunion.
+2. Lis les comptes rendus de la semaine dans notre dossier <span class="ph">[dossier des comptes rendus]</span>.
+Rends-moi :
+1. un tableau par consultant : activité, affaires qui avancent, affaires bloquées ;
+2. les trois sujets à traiter en réunion, avec la question à poser à l'équipe ;
+3. ce qui mérite d'être partagé : un message, un appel ou un rendez-vous qui a bien marché.
+Règles : pas de classement entre consultants. Des faits, pas de jugement.</div></div>
+</article>
+<a class="haut" href="#sommaire">Retour au sommaire</a></section>
+<section class="part" id="p-skills"><div class="opener"><div class="lab">Pour aller plus loin</div><h2 class="op">En faire des skills et des routines</h2></div><p>Un agent que tu lances souvent mérite d'être enregistré. Tu n'as plus à coller son prompt : tu l'appelles par son nom.</p><ul><li>Un <strong>skill</strong> est une consigne enregistrée que tu lances quand tu en as besoin, en tapant son nom. Exemple : <code>/fiche-prospect</code> avant un appel.</li><li>Une <strong>routine</strong> est une tâche programmée qui se lance seule, à heure fixe, dans Claude Cowork, l'application de bureau de Claude. Exemple : chaque matin à 8 h, ton brief du jour t'attend. Si la tâche touche à des fichiers de ton ordinateur, il doit être allumé à l'heure prévue.</li><li>On commence toujours par le skill. Quand il donne le bon résultat à chaque fois, on en fait une routine.</li></ul><p>Le <a href="#p-maitre">prompt maître</a>, en haut de la page, fait tout cela avec toi, en une conversation : les skills, les tests et les routines.</p><h2>Un agent devient un skill</h2><div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Transformer un agent en skill</span><button class="copier" type="button">Copier</button></div><div class="bd">Crée-moi un skill à partir de ce prompt : <span class="ph">[colle le prompt de l'agent]</span>.
+Nom : /<span class="ph">[nom court, par exemple fiche-prospect]</span>
+Avant d'écrire les consignes, relis la partie « Mes outils » des consignes de mon Projet et regarde quels connecteurs sont branchés : messagerie, agenda, stockage, Claude in Chrome. Pour chaque outil dont le skill a besoin, passe par son connecteur MCP, sinon par son API ; s'il n'a ni l'un ni l'autre, c'est Claude in Chrome qui le lit dans l'outil, comme je le ferais. Si tu ne sais pas ce qu'il a, cherche sur le site de l'éditeur ou demande-le-moi. Remplace les crochets par mes informations quand tu les connais, et demande-moi les autres.
+Garde ses règles : il lit, il propose, il prépare des brouillons. Il n'envoie rien, ne supprime rien et n'agit jamais sur LinkedIn.
+Écris ses consignes, montre-les-moi pour que je les corrige, puis enregistre-le.</div></div><h2>Un skill devient une routine</h2><div class="prompt"><div class="hd"><span class="k">PROMPT À COLLER DANS CLAUDE</span><span class="t">Transformer un skill en routine</span><button class="copier" type="button">Copier</button></div><div class="bd">Programme le skill /<span class="ph">[nom du skill]</span> <span class="ph">[chaque jour ouvré à 8 h, ou chaque lundi à 8 h]</span>.
+À chaque passage, il fait son travail sans écrire à personne d'autre que moi.
+Puis il m'envoie le résultat par mail, avec en tête ce qui demande mon attention aujourd'hui.</div></div><h2>Les 22 agents qui peuvent tourner seuls</h2><p>Ceux qui portent le badge « Routine possible » : ils lisent, ils préparent, et te laissent le résultat à heure fixe.</p><ol class="ag-index"><li><a href="#agent-03"><span>03</span>Les signaux d'achat</a></li><li><a href="#agent-09"><span>09</span>La liste d'appels du jour</a></li><li><a href="#agent-11"><span>11</span>La veille du rendez-vous</a></li><li><a href="#agent-20"><span>20</span>La synthèse de la semaine</a></li><li><a href="#agent-21"><span>21</span>Les relances dues</a></li><li><a href="#agent-25"><span>25</span>L'offre toujours en ligne</a></li><li><a href="#agent-27"><span>27</span>Le bon prétexte</a></li><li><a href="#agent-28"><span>28</span>Le réveil des anciens clients</a></li><li><a href="#agent-31"><span>31</span>Le bilan de la semaine</a></li><li><a href="#agent-32"><span>32</span>Le taux de réponse</a></li><li><a href="#agent-34"><span>34</span>Les objections du mois</a></li><li><a href="#agent-35"><span>35</span>Le portefeuille de prospects</a></li><li><a href="#agent-36"><span>36</span>Les affaires en cours</a></li><li><a href="#agent-37"><span>37</span>Les secteurs qui recrutent</a></li><li><a href="#agent-40"><span>40</span>Le rapport du mois</a></li><li><a href="#agent-41"><span>41</span>Le plan de la semaine</a></li><li><a href="#agent-42"><span>42</span>Le brief du matin</a></li><li><a href="#agent-43"><span>43</span>Le tri des mails</a></li><li><a href="#agent-44"><span>44</span>Les promesses en attente</a></li><li><a href="#agent-48"><span>48</span>Le temps passé</a></li><li><a href="#agent-49"><span>49</span>La revue du vendredi</a></li><li><a href="#agent-50"><span>50</span>La réunion d'équipe</a></li></ol><a class="haut" href="#sommaire">Retour au sommaire</a></section>
+<section class="part" id="p-apropos"><div class="opener"><div class="lab">À propos</div><h2 class="op">Qui a écrit ce guide</h2></div><div class="apropos">
+  <div class="apropos-carte">
+    <div class="apropos-photo"><img src="bastien-hue.png" alt="Bastien Hüe" width="104" height="104"><span class="apropos-note"><svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M37 19 C 27 22, 13 18, 8 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3.5 12 L8 5 L14.5 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>c'est moi</span></div>
+    <div class="apropos-txt">
+      <p class="apropos-nom">Bastien Hüe</p>
+      <p>J'accompagne les consultants qui veulent automatiser leurs tâches chronophages avec l'IA.</p>
+      <a class="apropos-lien" href="https://www.linkedin.com/in/bastien-h" target="_blank" rel="noopener">Me retrouver sur LinkedIn</a>
+    </div>
+  </div>
+  <figure class="schema apropos-parcours" aria-label="Mon parcours"><div class="sc-pas sc-toi"><span class="sc-lab">Avant</span><p>Huit ans en cabinet de recrutement, avec deux à trois heures par jour à lire des annonces.</p></div><svg class="sc-fleche" viewBox="0 0 56 28" aria-hidden="true" focusable="false"><path d="M3 17 C 16 7, 32 25, 49 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M40.5 8.5 L50 13 L42 19.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="sc-pas sc-claude"><span class="sc-lab">Aujourd'hui</span><p>Je montre aux consultants que j'accompagne comment confier à Claude leur travail répétitif, séance après séance.</p></div><svg class="sc-plus" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M14.5 4 C 13.6 10, 14.8 17, 13.8 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M4 14.6 C 10 13.6, 17.5 15, 24 13.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><div class="sc-pas sc-toi"><span class="sc-lab">Et aussi</span><p>J'ai construit <span class="marque">Mini-Clay</span>, l'outil qui prépare chaque matin la prospection des cabinets et des réseaux de recruteurs.</p></div></figure>
+</div>
+<p class="mention-mesure">Ce site compte les visites et les clics sur ses boutons, sans cookie ni donnée personnelle. Ton prénom et ton email me servent à t'envoyer mes prochains guides ; un mot suffit pour être retiré.</p>
+<aside class="offre offre-fin" aria-label="Accompagnement">
+  <div class="offre-corps">
+    <span class="offre-lab">Diagnostic gratuit</span>
+    <p class="offre-titre">Et si on les installait ensemble ?</p>
+    <p>Tu as les 50 agents. Si tu préfères les mettre en place avec moi, on les installe chez toi, séance après séance.</p>
+    <p>8 questions pour savoir par où commencer.</p>
+  </div>
+  <div class="offre-action"><a class="offre-btn" href="/diagnostic/" target="_blank" rel="noopener" data-offre="agents-fin">Mon diagnostic gratuit →</a><span class="offre-note"><svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M37 19 C 27 22, 13 18, 8 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3.5 12 L8 5 L14.5 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>20 minutes, c'est offert</span></div>
+  <p class="offre-alt">Tu veux surtout que ta prospection soit prête chaque matin ? C'est le travail de Mini-Clay : <a href="/diagnostic/" target="_blank" rel="noopener" data-offre="agents-mini-clay">on en parle au même rendez-vous</a>.</p>
+</aside>
+<a class="haut" href="#sommaire">Retour au sommaire</a></section>
+</div>
+</div>
+<script>
+(function () {
+  function selectionner(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.copier') : null;
+    if (!b) return;
+    var bd = b.closest('.prompt, .modele').querySelector('.bd');
+    var fin = function (m) { b.textContent = m; setTimeout(function () { b.textContent = 'Copier'; }, 1800); };
+    try {
+      navigator.clipboard.writeText(bd.innerText).then(function () { fin('Copié'); }, function () { selectionner(bd); fin('Sélectionné'); });
+    } catch (e) { selectionner(bd); fin('Sélectionné'); }
+  });
+})();
+(function () {
+  var URL_CAPTURE = "https://script.google.com/macros/s/AKfycbyv0WJGVrXPle7WMsB3yaRAlC2uc_2FhJfZylcj8BrYsCG-1VTJW6Ps_DX-4kelBX-u3w/exec";
+  var form = document.getElementById('cap-form');
+  if (!form) return;
+  var racine = document.documentElement;
+  var bouton = document.getElementById('cap-btn');
+  var merci = document.getElementById('cap-merci');
+  var champs = { prenom: form.elements.prenom, email: form.elements.email };
+  var erreurs = { prenom: document.getElementById('cap-err-prenom'), email: document.getElementById('cap-err-email') };
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var enCours = false;
+  function erreur(nom, message) {
+    erreurs[nom].textContent = message || '';
+    erreurs[nom].hidden = !message;
+    if (message) champs[nom].setAttribute('aria-invalid', 'true'); else champs[nom].removeAttribute('aria-invalid');
+  }
+  function source() {
+    try { var u = new URLSearchParams(location.search).get('utm_source'); if (u) return u.slice(0, 120); } catch (e) {}
+    try { if (document.referrer) return new URL(document.referrer).hostname || 'direct'; } catch (e) {}
+    return 'direct';
+  }
+  // Ouvre le guide. garder : le navigateur s'en souvient (seulement quand l'email est bien arrivé).
+  function ouvrir(prenom, garder) {
+    if (garder) { try { localStorage.setItem('mc_guide_ok', '1'); } catch (e) {} }
+    racine.classList.remove('verrou');
+    merci.textContent = prenom ? 'Merci ' + prenom + ', le guide est \u00e0 toi.' : 'Merci, le guide est \u00e0 toi.';
+    merci.hidden = false;
+    var cible = null;
+    try { if (location.hash.length > 1) cible = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (!cible || cible.id === 'capture') cible = merci;
+    cible.scrollIntoView({ block: 'start' });
+    try { merci.focus({ preventScroll: true }); } catch (e) {}
+  }
+  // Rend la réponse du script ({ok: ...}), ou null en cas de panne : réseau, délai de 8 s dépassé, réponse illisible.
+  function envoyer(donnees) {
+    if (!URL_CAPTURE) return Promise.resolve(null);
+    return new Promise(function (fin) {
+      var fait = false;
+      var arret = window.AbortController ? new AbortController() : null;
+      function rendre(r) { if (!fait) { fait = true; clearTimeout(minuteur); fin(r); } }
+      var minuteur = setTimeout(function () { if (arret) arret.abort(); rendre(null); }, 8000);
+      try {
+        fetch(URL_CAPTURE, { method: 'POST', body: donnees, signal: arret ? arret.signal : undefined })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { rendre(j && typeof j === 'object' ? j : null); }, function () { rendre(null); });
+      } catch (e) { rendre(null); }
+    });
+  }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (enCours) return;
+    var prenom = champs.prenom.value.trim();
+    var email = champs.email.value.trim();
+    var ok = true;
+    erreur('prenom', ''); erreur('email', '');
+    if (prenom.length > 60) { erreur('prenom', "60 signes au plus pour ton prénom."); ok = false; }
+    if (email.length > 254 || !EMAIL.test(email)) { erreur('email', "Cette adresse email ne semble pas complète."); ok = false; }
+    if (!ok) { (prenom.length > 60 ? champs.prenom : champs.email).focus(); return; }
+    enCours = true;
+    bouton.disabled = true;
+    bouton.textContent = 'Un instant\u2026';
+    try {
+      // Pas de case newsletter depuis le 10/12 : la question n'est pas posée, la feuille note « non ».
+      var donnees = new URLSearchParams({ prenom: prenom, email: email,
+        newsletter: 'non', page: '50-agents-claude', source: source(),
+        site: form.elements.site.value });
+      envoyer(donnees).then(function (r) {
+        if (r && r.ok === true) return ouvrir(prenom, true);
+        if (r && r.erreur === 'email') {
+          enCours = false;
+          bouton.disabled = false;
+          bouton.textContent = "Ouvrir le guide";
+          erreur('email', "Cette adresse email ne semble pas complète.");
+          champs.email.focus();
+          return;
+        }
+        ouvrir(prenom, false);  // panne ou feuille trop sollicitée : on ne fait pas attendre le lecteur
+      });
+    } catch (e) { ouvrir(prenom, false); }  // navigateur trop ancien pour l'envoi : il a le guide quand même
+  });
+})();
+(function () {
+  var URL_COLLECTE = "https://script.google.com/macros/s/AKfycbyUvMWvrUpKqVt5LFLklnLvBDhJg4khHa8w-sVsbEeLNg1CU5KprBzXd5UqkAO3Uiwv/exec";
+  // les aperçus sur l'ordinateur (localhost) n'écrivent rien dans le Google Sheet, sauf avec ?mesure=1 dans l'adresse
+  var enLocal = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) && location.search.indexOf('mesure=1') < 0;
+  var session = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  var depuis = '';
+  try { depuis = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+  function envoyer(donnees) {
+    if (enLocal) return;
+    donnees.session = session;
+    donnees.page = location.pathname;
+    donnees.hote = location.hostname;
+    if (!donnees.depuis) donnees.depuis = depuis;
+    try {
+      fetch(URL_COLLECTE, { method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(donnees) });
+    } catch (e) {}
+  }
+  window.envoyerCollecte = envoyer;
+  envoyer({ type: 'visite' });
+  document.addEventListener('click', function (ev) {
+    var lien = ev.target.closest ? ev.target.closest('[data-offre]') : null;
+    if (lien) envoyer({ type: 'clic', offre: lien.getAttribute('data-offre') });
+  });
+})();
+</script>
+</body>
+</html>
