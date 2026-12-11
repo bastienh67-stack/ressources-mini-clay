@@ -313,6 +313,7 @@ body.v2 .part .catalogue p{margin:0}
 .lc-auteur{margin:.9em 0 0;padding-top:.65em;border-top:1.5px solid rgba(243,238,225,.25);font:700 .6em/1 var(--font-body);letter-spacing:.01em}
 .cap-merci{margin:40px 0 0;padding:14px 18px;border:2px solid var(--ink);border-radius:14px;background:var(--trou);font-weight:700;box-shadow:4px 4px 0 var(--ink);scroll-margin-top:16px}
 .cap-merci:focus{outline:none}
+.cap-merci .cap-mail{display:block;margin-top:6px;font-weight:400;font-size:.94em}
 @media (max-width:640px){.capture{padding:22px 18px 18px;margin-top:40px}.cap-form .offre-btn{width:100%;min-width:0}.cap-grille{grid-template-columns:1fr}.cap-livre{--l:120px;order:-1;justify-self:center;padding:4px 14px 14px 0}}
 </style>
 <script>(function(){var o=/[?&]ouvert=1(&|$)/.test(location.search);try{if(o)localStorage.setItem('mc_guide_ok','1');else if(localStorage.getItem('mc_guide_ok')==='1')return}catch(e){}if(!o)document.documentElement.classList.add('verrou')})();</script>
@@ -1794,9 +1795,18 @@ Puis il m'envoie le résultat par mail, avec en tête ce qui demande mon attenti
     try { if (valeur === null) localStorage.removeItem(cle); else localStorage.setItem(cle, valeur); } catch (e) {}
   }
   function lire(cle) { try { return localStorage.getItem(cle); } catch (e) { return null; } }
-  function ouvrir(prenom) {
+  // Le mail de bienvenue vient de partir (réponse {ok: true, mail: true}) : sous le merci, où le chercher.
+  function annoncerMail() {
+    if (merci.querySelector('.cap-mail')) return;
+    var ligne = document.createElement('span');
+    ligne.className = 'cap-mail';
+    ligne.textContent = "Je t'ai aussi envoyé le lien par mail : s'il n'est pas dans ta boîte de réception d'ici quelques minutes, il est sans doute dans Promotions ou dans les spams.";
+    merci.appendChild(ligne);
+  }
+  function ouvrir(prenom, mail) {
     racine.classList.remove('verrou');
     merci.textContent = prenom ? 'Merci ' + prenom + ', le guide est \u00e0 toi.' : 'Merci, le guide est \u00e0 toi.';
+    if (mail) annoncerMail();
     merci.hidden = false;
     var cible = null;
     try { if (location.hash.length > 1) cible = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
@@ -1819,6 +1829,8 @@ Puis il m'envoie le résultat par mail, avec en tête ce qui demande mon attenti
             var rep = j && typeof j === 'object' ? j : null;
             // Inscription confirmée, ou adresse refusée : il n'y a plus rien à renvoyer.
             if (rep && (rep.ok === true || rep.erreur === 'email')) noter('mc_guide_envoi', null);
+            // Réponse arrivée après les 8 s, le merci déjà affiché : il dit quand même où chercher le mail.
+            if (fait && rep && rep.ok === true && rep.mail === true && !merci.hidden) annoncerMail();
             rendre(rep);
           }, function () { rendre(null); });
       } catch (e) { rendre(null); }
@@ -1858,7 +1870,8 @@ Puis il m'envoie le résultat par mail, avec en tête ce qui demande mon attenti
           champs.email.focus();
           return;
         }
-        ouvrir(prenom);  // inscrit, ou panne : on ne fait pas attendre le lecteur, l'envoi repartira à sa visite suivante
+        // Inscrit, ou panne : on ne fait pas attendre le lecteur, l'envoi repartira à sa visite suivante.
+        ouvrir(prenom, !!(r && r.ok === true && r.mail === true));
       });
     } catch (e) { noter('mc_guide_ok', '1'); ouvrir(prenom); }  // navigateur trop ancien pour l'envoi : il a le guide
   });
