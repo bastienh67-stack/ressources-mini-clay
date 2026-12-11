@@ -1787,9 +1787,14 @@ Puis il m'envoie le résultat par mail, avec en tête ce qui demande mon attenti
     try { if (document.referrer) return new URL(document.referrer).hostname || 'direct'; } catch (e) {}
     return 'direct';
   }
-  // Ouvre le guide. garder : le navigateur s'en souvient (seulement quand l'email est bien arrivé).
-  function ouvrir(prenom, garder) {
-    if (garder) { try { localStorage.setItem('mc_guide_ok', '1'); } catch (e) {} }
+  // La mémoire du navigateur (11/12, Bastien : un inscrit ne doit pas revoir le formulaire). mc_guide_ok : le guide
+  // s'ouvre d'emblée, dès que le formulaire est parti. mc_guide_envoi : l'inscription que la feuille n'a pas encore
+  // confirmée (panne, 8 s sans réponse, page fermée trop tôt), renvoyée en silence à chaque visite jusqu'à sa réponse.
+  function noter(cle, valeur) {
+    try { if (valeur === null) localStorage.removeItem(cle); else localStorage.setItem(cle, valeur); } catch (e) {}
+  }
+  function lire(cle) { try { return localStorage.getItem(cle); } catch (e) { return null; } }
+  function ouvrir(prenom) {
     racine.classList.remove('verrou');
     merci.textContent = prenom ? 'Merci ' + prenom + ', le guide est \u00e0 toi.' : 'Merci, le guide est \u00e0 toi.';
     merci.hidden = false;
@@ -1799,21 +1804,30 @@ Puis il m'envoie le résultat par mail, avec en tête ce qui demande mon attenti
     cible.scrollIntoView({ block: 'start' });
     try { merci.focus({ preventScroll: true }); } catch (e) {}
   }
-  // Rend la réponse du script ({ok: ...}), ou null en cas de panne : réseau, délai de 8 s dépassé, réponse illisible.
+  // Rend la réponse du script ({ok: ...}), ou null en cas de panne : réseau, réponse illisible, 8 s sans réponse.
+  // Passé 8 s, l'envoi n'est pas coupé : sa réponse, quand elle arrive, règle quand même l'inscription en attente.
   function envoyer(donnees) {
     if (!URL_CAPTURE) return Promise.resolve(null);
     return new Promise(function (fin) {
       var fait = false;
-      var arret = window.AbortController ? new AbortController() : null;
       function rendre(r) { if (!fait) { fait = true; clearTimeout(minuteur); fin(r); } }
-      var minuteur = setTimeout(function () { if (arret) arret.abort(); rendre(null); }, 8000);
+      var minuteur = setTimeout(function () { rendre(null); }, 8000);
       try {
-        fetch(URL_CAPTURE, { method: 'POST', body: donnees, signal: arret ? arret.signal : undefined })
+        fetch(URL_CAPTURE, { method: 'POST', body: donnees })
           .then(function (r) { return r.json(); })
-          .then(function (j) { rendre(j && typeof j === 'object' ? j : null); }, function () { rendre(null); });
+          .then(function (j) {
+            var rep = j && typeof j === 'object' ? j : null;
+            // Inscription confirmée, ou adresse refusée : il n'y a plus rien à renvoyer.
+            if (rep && (rep.ok === true || rep.erreur === 'email')) noter('mc_guide_envoi', null);
+            rendre(rep);
+          }, function () { rendre(null); });
       } catch (e) { rendre(null); }
     });
   }
+  // Une inscription restée sans réponse de la feuille repart en silence, une fois par visite. La feuille met à jour une
+  // adresse qu'elle connaît déjà, sans second mail de bienvenue.
+  var enAttente = lire('mc_guide_envoi');
+  if (enAttente) { try { envoyer(new URLSearchParams(enAttente)); } catch (e) {} }
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (enCours) return;
@@ -1832,9 +1846,11 @@ Puis il m'envoie le résultat par mail, avec en tête ce qui demande mon attenti
       var donnees = new URLSearchParams({ prenom: prenom, email: email,
         newsletter: 'non', page: '50-agents-claude', source: source(),
         site: form.elements.site.value });
+      noter('mc_guide_ok', '1');
+      noter('mc_guide_envoi', donnees.toString());
       envoyer(donnees).then(function (r) {
-        if (r && r.ok === true) return ouvrir(prenom, true);
         if (r && r.erreur === 'email') {
+          noter('mc_guide_ok', null);
           enCours = false;
           bouton.disabled = false;
           bouton.textContent = "Ouvrir le guide";
@@ -1842,9 +1858,9 @@ Puis il m'envoie le résultat par mail, avec en tête ce qui demande mon attenti
           champs.email.focus();
           return;
         }
-        ouvrir(prenom, false);  // panne ou feuille trop sollicitée : on ne fait pas attendre le lecteur
+        ouvrir(prenom);  // inscrit, ou panne : on ne fait pas attendre le lecteur, l'envoi repartira à sa visite suivante
       });
-    } catch (e) { ouvrir(prenom, false); }  // navigateur trop ancien pour l'envoi : il a le guide quand même
+    } catch (e) { noter('mc_guide_ok', '1'); ouvrir(prenom); }  // navigateur trop ancien pour l'envoi : il a le guide
   });
 })();
 (function () {
