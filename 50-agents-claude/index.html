@@ -315,7 +315,7 @@ body.v2 .part .catalogue p{margin:0}
 .cap-merci:focus{outline:none}
 @media (max-width:640px){.capture{padding:22px 18px 18px;margin-top:40px}.cap-form .offre-btn{width:100%;min-width:0}.cap-grille{grid-template-columns:1fr}.cap-livre{--l:120px;order:-1;justify-self:center;padding:4px 14px 14px 0}}
 </style>
-<script>(function(){try{if(localStorage.getItem('mc_guide_ok')==='1')return}catch(e){}document.documentElement.classList.add('verrou')})();</script>
+<script>(function(){var o=/[?&]ouvert=1(&|$)/.test(location.search);try{if(o)localStorage.setItem('mc_guide_ok','1');else if(localStorage.getItem('mc_guide_ok')==='1')return}catch(e){}if(!o)document.documentElement.classList.add('verrou')})();</script>
 </head>
 <body class="v2">
 <div class="wrap">
